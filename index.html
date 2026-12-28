@@ -123,7 +123,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 10px}
  <button data-cat="recipe"><span class="emoji">🍲</span>料理图鉴</button><button data-cat="flower"><span class="emoji">🌷</span>鲜花杂交</button>
  </nav></aside>
  <main class="content">
-  <section class="panel toolbar">
+  <section class="panel toolbar" id="searchToolbar" hidden>
    <div class="searchrow"><div class="search"><input id="searchInput" placeholder="搜索名称、材料、地点、获取条件……"></div><button class="btn" id="clearBtn">清除</button></div>
 
   </section>
@@ -192,10 +192,10 @@ function showList(){
    $('entryList').innerHTML=data.length?data.map(x=>`<article class="entry"><div class="entry-icon">${esc(x.icon||'📘')}</div><div class="entry-main"><h3>${esc(x.name)}</h3><p>${subInfo(x)}</p>${itemInfo(x)}</div></article>`).join(''):empty('🔎','没有找到匹配的条目','试试调整搜索关键词或筛选条件。');
  }
 }
-function openCategory(c){current=c;quick='all';$('searchInput').value='';$('homeView').hidden=true;$('listView').hidden=false;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));showList()}
-$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-cat]');if(!b)return;current=b.dataset.cat;if(current==='all'){$('homeView').hidden=false;$('listView').hidden=true;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));}else openCategory(current)});
+function openCategory(c){current=c;quick='all';$('searchInput').value='';$('searchToolbar').hidden=false;$('homeView').hidden=true;$('listView').hidden=false;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));showList()}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-cat]');if(!b)return;current=b.dataset.cat;if(current==='all'){$('searchToolbar').hidden=true;$('homeView').hidden=false;$('listView').hidden=true;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));}else openCategory(current)});
 $('categoryGrid').addEventListener('click',e=>{let b=e.target.closest('[data-open]');if(b)openCategory(b.dataset.open)});
-$('searchInput').addEventListener('input',()=>{if(current==='all')openCategory('recipe');else showList()});
+$('searchInput').addEventListener('input',()=>showList());
 $('clearBtn').onclick=()=>{$('searchInput').value='';quick='all';showList()};
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{quick=b.dataset.quick;showList()}));
 
