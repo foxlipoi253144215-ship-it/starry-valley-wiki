@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf5e9">
+<title>星布谷地 · 公共百科</title>
+<style>
+:root{--bg:#f4f7f0;--paper:#fffdf8;--ink:#34443a;--muted:#78877a;--green:#6d9672;--green2:#e4efe1;--line:#e5eadd;--gold:#d6aa58;--shadow:0 10px 30px #34443a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#b9d4ae,#e8d8a7);display:grid;place-items:center;font-size:25px}.brand h1{font-size:21px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 13px;border-radius:12px}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn:hover{filter:brightness(.98)}
+.hero{background:linear-gradient(115deg,#e7f0df,#f7f0dc);border:1px solid #e0e8d8;border-radius:22px;padding:25px;display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}.hero h2{margin:0 0 5px;font-size:25px}.hero p{margin:0;color:#657765}.hero-mark{font-size:54px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}.stat,.panel,.category,.entry{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:14px 16px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:23px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}.sidebar{padding:14px;height:max-content}.side-title{font-size:12px;color:var(--muted);padding:5px 9px 9px}.nav{display:flex;flex-direction:column;gap:4px}.nav button{border:0;background:transparent;text-align:left;padding:10px;border-radius:11px;color:var(--ink)}.nav button.active,.nav button:hover{background:var(--green2)}.nav .emoji{display:inline-block;width:25px}
+.content{min-width:0}.toolbar{padding:14px;margin-bottom:14px}.searchrow{display:flex;gap:9px}.search{flex:1;min-width:0;position:relative}.search input{width:100%;padding:12px 14px 12px 39px;border:1px solid var(--line);border-radius:12px;background:white;outline:none}.search:before{content:"⌕";position:absolute;left:14px;top:6px;font-size:25px;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.filters select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:white;color:var(--ink)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}.chip{border:1px solid var(--line);background:#fffdf8;border-radius:999px;padding:7px 12px;color:var(--muted);font-size:13px}.chip.active{background:var(--green2);border-color:#c9dcc5;color:#3f6847}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:4px 2px 12px;gap:10px}.sectionhead h2{font-size:19px;margin:0}.sectionhead small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.category{padding:16px;display:flex;gap:12px;align-items:center;text-align:left;color:var(--ink);width:100%;transition:.15s}.category:hover{transform:translateY(-2px);border-color:#c9dcc5}.cat-icon{width:43px;height:43px;display:grid;place-items:center;background:var(--green2);border-radius:13px;font-size:22px;flex:none}.category strong{display:block}.category small{color:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.entry{padding:14px;display:flex;gap:12px;align-items:flex-start}.entry-icon{width:46px;aspect-ratio:1/1;height:auto;display:grid;place-items:center;background:#f1f2e8;border-radius:13px;font-size:22px;flex:none;overflow:hidden}.entry-icon img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover}.entry-main{flex:1;min-width:0}.entry h3{margin:0 0 3px;font-size:15px}.entry p{margin:0;color:var(--muted);font-size:12px}.entry-actions{display:flex;gap:6px;align-items:center}.tiny{border:1px solid var(--line);background:white;border-radius:9px;padding:5px 8px;color:var(--muted)}.tiny.on{color:#bd8d2f;background:#fbf4df}
+.empty{padding:42px 20px;text-align:center;border:1px dashed #d8e1d2;border-radius:17px;color:var(--muted);background:#ffffff80}.empty .big{font-size:35px;margin-bottom:8px}.empty strong{display:block;color:var(--ink);margin-bottom:4px}
+.progress-wrap{background:#edf1e9;height:8px;border-radius:9px;overflow:hidden;margin-top:8px}.progress{height:100%;background:var(--green);width:0}
+.modalback{position:fixed;inset:0;background:#23332966;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modalback.show{display:flex}.modal{width:min(520px,100%);background:var(--paper);border-radius:20px;padding:20px;max-height:90vh;overflow:auto}.modal h2{margin:0 0 14px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.notice{font-size:12px;color:var(--muted);margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{padding:9px}.nav{flex-direction:row;overflow:auto}.nav button{white-space:nowrap}.side-title{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.shell{padding:13px}.brand h1{font-size:18px}.hero{padding:19px}.hero h2{font-size:21px}.hero-mark{font-size:38px}.stats{grid-template-columns:repeat(2,1fr)}.grid,.list{grid-template-columns:1fr}.head-actions .btn{padding:8px 10px;font-size:12px}.searchrow{flex-wrap:wrap}.search{flex-basis:100%}}
+
+/* Mobile-first refinements */
+:root{--bg:#f5f7f1;--paper:#fffefa}
+@media(max-width:850px){
+ .shell{max-width:680px;padding:12px 12px 94px}
+ header{position:sticky;top:0;z-index:4;background:#f5f7f1ee;backdrop-filter:blur(12px);margin:-12px -12px 12px;padding:10px 12px;border-bottom:1px solid #e5eadd}
+ .brand{gap:8px}.logo{width:39px;height:39px;border-radius:13px;font-size:21px}
+ .brand h1{font-size:16px}.brand p{font-size:10px}
+ .head-actions{gap:5px}.head-actions .btn{font-size:11px;padding:7px 9px;border-radius:10px}
+ #exportBtn,#importBtn{display:none}
+ .hero{padding:15px 16px;border-radius:17px;margin-bottom:12px;min-height:100px}
+ .hero h2{font-size:19px}.hero p{font-size:12px;max-width:260px}.hero-mark{font-size:36px}
+ .stats{gap:7px;margin-bottom:12px}.stat{padding:10px 12px;border-radius:13px}.stat strong{font-size:19px}.stat span{font-size:10px}
+ .layout{display:block}.sidebar{position:fixed;z-index:10;bottom:0;left:0;right:0;width:100%;height:68px;border-radius:16px 16px 0 0;padding:6px 5px calc(6px + env(safe-area-inset-bottom));background:#fffefaed;backdrop-filter:blur(14px);box-shadow:0 -5px 25px #34443a16;border:1px solid var(--line);border-bottom:0}
+ .nav{height:100%;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:2px;scrollbar-width:none;justify-content:flex-start}
+ .nav::-webkit-scrollbar{display:none}.side-title{display:none}
+ .nav button{flex:0 0 61px;min-width:61px;padding:4px 2px;border-radius:10px;text-align:center;font-size:10px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ .nav .emoji{width:auto;font-size:18px;line-height:1.1}
+ .content{min-width:0}.toolbar{position:sticky;top:60px;z-index:3;padding:10px;border-radius:14px;margin-bottom:12px}
+ .searchrow{gap:6px}.search input{padding:11px 12px 11px 36px;font-size:14px;border-radius:11px}.search:before{top:4px}
+ #clearBtn{padding:8px 10px;font-size:12px}
+ .filters{display:flex;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+ .filters select{flex:0 0 auto;max-width:135px;font-size:12px;padding:8px;border-radius:9px}
+ .sectionhead{margin:4px 1px 10px}.sectionhead h2{font-size:17px}.sectionhead small{font-size:11px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .category{padding:11px 9px;gap:8px;border-radius:14px;min-height:69px}
+ .cat-icon{width:36px;height:36px;border-radius:11px;font-size:19px}
+ .category strong{font-size:12px}.category small{font-size:10px}
+ .list{grid-template-columns:1fr;gap:8px}
+ .entry{padding:11px;border-radius:14px;gap:9px}.entry-icon{width:40px;height:auto;aspect-ratio:1/1;font-size:20px}
+ .entry h3{font-size:14px}.entry p{font-size:11px}
+ .entry-actions{gap:4px}.tiny{padding:6px 8px}
+ .chips{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+ .chip{white-space:nowrap;font-size:12px;padding:7px 11px}
+ .empty{padding:30px 15px}
+ footer{padding-bottom:12px}
+}
+@media(max-width:380px){
+ .head-actions .btn{padding:6px 7px;font-size:10px}
+ .nav button{flex-basis:56px;min-width:56px;font-size:9px}
+ .grid{gap:6px}.category{padding:9px 7px}.cat-icon{width:32px;height:32px}
+}
+
+
+.recipe-info{display:grid;gap:6px;margin-top:7px}.recipe-ingredients{font-size:13px;color:#46584b;font-weight:600;line-height:1.45}.recipe-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.recipe-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:9px;background:#f0f4eb;color:#526454;font-size:11px;font-weight:650}.recipe-pill.quality-blue{background:#e5f1f5;color:#38758c}.recipe-pill.quality-purple{background:#f0e8f5;color:#78518c}.recipe-pill.quality-gold{background:#f8efd9;color:#9a742e}.recipe-pill.energy{background:#e7f2e8;color:#47734f}.recipe-effect{font-size:11px;color:#9a7041;margin-top:2px}
+
+.recipe-image,.food-image{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px}\n
+.flower-breed{display:grid;gap:7px;margin-top:8px;padding:10px 11px;border-radius:13px;background:linear-gradient(135deg,#f4f0f8,#f4f7ef);border:1px solid #e8e2ed}
+.flower-cross-title{font-size:14px;font-weight:800;color:#425d4b;letter-spacing:.2px}
+.flower-cross-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;line-height:1.5;color:#4c5b50}
+.flower-cross-line strong{color:#75528a;font-weight:800}
+.flower-arrow{color:#9b9b8b;font-weight:800}
+.flower-cross-pending{font-size:13px;color:#8b7551;font-weight:650}
+
+
+.flower-family{display:block;padding:14px 15px;margin-bottom:12px}
+.flower-family-head{display:flex;align-items:center;gap:9px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.flower-family-icon{width:34px;height:34px;display:grid;place-items:center;background:#f5eaf0;border-radius:11px;font-size:19px}
+.flower-family-head h3{margin:0;font-size:16px;flex:1}
+.flower-family-head small{font-size:11px;color:var(--muted)}
+.flower-family-list{display:grid}
+.flower-family-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:11px 0;border-bottom:1px solid #edf0e8}
+.flower-family-row:last-child{border-bottom:0;padding-bottom:0}
+.flower-family-row .flower-cross-line{flex:1;gap:7px}
+.flower-family-row .entry-actions{flex:none}
+.flower-cross-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;line-height:1.5;color:#4c5b50}
+.flower-cross-line strong{color:#75528a;font-weight:800}
+.flower-arrow{color:#9b9b8b;font-weight:800}
+.flower-cross-pending{font-size:12px;color:#8b7551;font-weight:650}
+@media(max-width:560px){
+ .flower-family{padding:12px;border-radius:15px}
+ .flower-family-row{align-items:flex-start;flex-wrap:wrap}
+ .flower-family-row .flower-cross-line{min-width:100%}
+ .flower-family-row .entry-actions{margin-left:auto}
+}
+
+
+/* V12：料理与鲜花条目前不再显示装饰图片/图标 */
+.entry-icon,.flower-family-icon{display:none !important}
+.entry{gap:0}
+.flower-family-head{gap:0}
+.public-label{font-size:12px;color:var(--green);background:var(--green2);padding:7px 11px;border-radius:999px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="logo">🌱</div><div><h1>星布谷地 · 公共百科</h1><p>探索、收集与记录你的谷地生活</p></div></div>
+ <div class="head-actions"><span class="public-label">公开浏览</span></div>
+</header>
+<section class="hero"><div><h2>欢迎来到你的星布谷地 🌼</h2><p>公开查询 · 料理配方与鲜花杂交百科</p></div><div class="hero-mark">🏡</div></section>
+<section class="stats">
+ <div class="stat"><span>资料条目</span><strong id="totalCount">0</strong></div>
+</section>
+<div class="layout">
+ <aside class="panel sidebar"><div class="side-title">资料库导航</div><nav class="nav" id="nav">
+ <button class="active" data-cat="all"><span class="emoji">🏠</span>总览</button>
+ <button data-cat="recipe"><span class="emoji">🍲</span>料理图鉴</button><button data-cat="flower"><span class="emoji">🌷</span>鲜花杂交</button>
+ </nav></aside>
+ <main class="content">
+  <section class="panel toolbar">
+   <div class="searchrow"><div class="search"><input id="searchInput" placeholder="搜索名称、材料、地点、获取条件……"></div><button class="btn" id="clearBtn">清除</button></div>
+
+  </section>
+  <div id="homeView">
+   <div class="sectionhead"><h2>料理与鲜花图鉴</h2><small>选择一个图鉴开始查询</small></div>
+   <div class="grid" id="categoryGrid"></div>
+   <div class="sectionhead" style="margin-top:22px"><h2>最近添加</h2><small id="recentCount">0 条资料</small></div>
+   <div id="recentList"></div>
+  </div>
+  <div id="listView" hidden>
+   <div class="sectionhead"><h2 id="listTitle">料理图鉴</h2><small id="resultCount">0 条结果</small></div>
+   <div class="chips"><button class="chip active" data-quick="all" id="quickAllLabel">全部料理</button></div>
+   <div class="list" id="entryList"></div>
+  </div>
+ </main>
+</div>
+<footer>星布谷地公开百科 · 资料由站点管理员维护</footer>
+</div>
+<script>
+const cats=[
+ ['recipe','🍲','料理图鉴','料理配方、食材与料理效果'],
+ ['flower','🌷','鲜花杂交','花系、亲本组合与杂交结果']
+];
+const key='starryValleyPublicWiki_v1';let entries=JSON.parse(localStorage.getItem(key)||'[]'),current='all',quick='all',editing=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(key,JSON.stringify(entries));render()}
+function catName(id){return (cats.find(c=>c[0]===id)||[])[2]||id}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('totalCount').textContent=entries.length;
+ $('categoryGrid').innerHTML=cats.map(c=>`<button class="category" data-open="${c[0]}"><span class="cat-icon">${c[1]}</span><span><strong>${c[2]}</strong><small>${entries.filter(x=>x.cat===c[0]).length} 条资料</small></span></button>`).join('');
+ $('recentCount').textContent=entries.length+' 条资料';const recent=[...entries].sort((a,b)=>b.created-a.created).slice(0,4);
+ $('recentList').innerHTML=recent.length?`<div class="list">${recent.map(card).join('')}</div>`:empty('📚','资料库还没有条目','百科资料正在整理中。');
+ if(current!=='all'){showList()}
+}
+function empty(icon,title,desc){return `<div class="empty"><div class="big">${icon}</div><strong>${title}</strong>${desc}</div>`}
+function recipeInfo(x){const q=x.quality||'',qClass=q.includes('金')?'quality-gold':q.includes('紫')?'quality-purple':'quality-blue';return `<div class="recipe-info"><div class="recipe-ingredients">${esc(x.ingredients||'配方待补充')}</div><div class="recipe-meta">${q?`<span class="recipe-pill ${qClass}">${esc(q)}</span>`:''}${x.power?`<span class="recipe-pill energy">⚡ +${esc(x.power)}</span>`:''}<span class="recipe-pill">${esc(x.location||'料理')}</span><span class="recipe-pill">${esc(x.type||'')}</span></div>${x.effect?`<div class="recipe-effect">✦ ${esc(x.effect)}</div>`:''}</div>`}
+function flowerRecipeInfo(x){
+ const desc=x.desc||'';
+ const species=(x.name||'').split('：')[0]||'未知花系';
+ const parent=(desc.match(/亲本：([^｜]+)/)||[])[1]||'';
+ const result=(desc.match(/杂交结果：([^｜]+)/)||[])[1]||'';
+ const pending=x.type==='待确认亲本'||!parent||!result;
+ const parts=parent.split('+').map(v=>v.trim().replace(new RegExp(species+'$'),'').trim()).filter(Boolean);
+ const colorLabel=v=>/色$/.test(v)?v:v+'色';
+ const quality=x.quality==='金品'?'金色品质':x.quality==='紫品'?'紫色品质':'蓝色品质';
+ const qClass=x.quality==='金品'?'quality-gold':x.quality==='紫品'?'quality-purple':'quality-blue';
+ return `<div class="flower-cross-line">${pending?`<span class="flower-cross-pending">亲本组合待确认</span>`:`<span>${parts.map(colorLabel).map(esc).join(' + ')}</span><span class="flower-arrow">→</span><strong>获得 ${esc(result)}</strong>`}<span class="recipe-pill ${qClass}">${quality}</span></div>`;
+}
+function flowerFamilyCard(species, items){
+ return `<article class="entry flower-family"><div class="flower-family-head"><span class="flower-family-icon">🌸</span><h3>花系（${esc(species)}）</h3><small>${items.length} 组配方</small></div><div class="flower-family-list">${items.map(x=>`<div class="flower-family-row">${flowerRecipeInfo(x)}</div>`).join('')}</div></article>`;
+}
+function itemInfo(x){return x.cat==='recipe'?recipeInfo(x):(x.cat==='flower'&&x.type==='杂交配方'?flowerRecipeInfo(x):`<p style="margin-top:5px">${esc(x.desc||'暂无详细说明')}</p>`)}
+function subInfo(x){return x.cat==='recipe'?`${esc(x.location||'料理')} · ${esc(x.type||'')}`:`${esc(x.season||'季节未注明')} · ${esc(x.location||'地点未注明')} · ${esc(x.type||'未分类')}`}
+function card(x){return `<article class="entry"><div class="entry-icon">${esc(x.icon||'📘')}</div><div class="entry-main"><h3>${esc(x.name)}</h3><p>${esc(catName(x.cat))} · ${esc(x.location||'地点待补充')}</p>${itemInfo(x)}</div></article>`}
+function showList(){
+ $('homeView').hidden=true;$('listView').hidden=false;
+ let data=entries.filter(x=>x.cat===current);
+ if(current==='flower')data=data.filter(x=>x.type==='杂交配方' && /亲本：/.test(x.desc||'') && /杂交结果：/.test(x.desc||''));
+ const q=$('searchInput').value.trim().toLowerCase();
+ data=data.filter(x=>!q||[x.name,x.desc,x.ingredients,x.quality,x.power,x.effect,x.location,x.type,x.season,catName(x.cat)].join(' ').toLowerCase().includes(q));
+ $('listTitle').textContent=catName(current);$('resultCount').textContent=data.length+' 条结果';
+ const quickAll=$('quickAllLabel');if(quickAll)quickAll.textContent=current==='flower'?'全部鲜花':current==='recipe'?'全部料理':'全部资料';
+ document.querySelectorAll('[data-quick]').forEach(b=>b.classList.toggle('active',b.dataset.quick===quick));
+ if(current==='flower'){
+   const grouped={};
+   data.forEach(x=>{const species=(x.name||'').split('：')[0]||'其他花系';(grouped[species] ||= []).push(x)});
+   $('entryList').innerHTML=data.length?Object.entries(grouped).map(([species,items])=>flowerFamilyCard(species,items)).join(''):empty('🔎','没有找到匹配的花卉','试试调整搜索关键词或筛选条件。');
+ }else{
+   $('entryList').innerHTML=data.length?data.map(x=>`<article class="entry"><div class="entry-icon">${esc(x.icon||'📘')}</div><div class="entry-main"><h3>${esc(x.name)}</h3><p>${subInfo(x)}</p>${itemInfo(x)}</div></article>`).join(''):empty('🔎','没有找到匹配的条目','试试调整搜索关键词或筛选条件。');
+ }
+}
+function openCategory(c){current=c;quick='all';$('searchInput').value='';$('homeView').hidden=true;$('listView').hidden=false;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));showList()}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-cat]');if(!b)return;current=b.dataset.cat;if(current==='all'){$('homeView').hidden=false;$('listView').hidden=true;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));}else openCategory(current)});
+$('categoryGrid').addEventListener('click',e=>{let b=e.target.closest('[data-open]');if(b)openCategory(b.dataset.open)});
+$('searchInput').addEventListener('input',()=>{if(current==='all')openCategory('recipe');else showList()});
+$('clearBtn').onclick=()=>{$('searchInput').value='';quick='all';showList()};
+document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{quick=b.dataset.quick;showList()}));
+
+// Seeded public-reference data for the first usable edition.
+// Items are deliberately marked with their source and verification scope in the description.
+if(!localStorage.getItem('starryValleyPublicSeed_v1')){
+ const seed=[];
+ const add=(cat,name,desc,season='',location='',type='',icon='')=>seed.push({
+   id:'seed-'+cat+'-'+seed.length,cat,name,desc,season,location,type,icon,
+   owned:false,favorite:false,created:Date.now()-seed.length
+ });
+ // Recipes: verified 1.0 recipe names and ingredient-category combinations from public player wiki.
+ [
+ ['和煦花果茶','煮锅 Lv.1｜水果或鲜花 + 鲜花｜恢复30力气'],
+ ['馥郁瓜果茶','煮锅 Lv.1｜水果 + 水果｜恢复30力气'],
+ ['时鱼汤','煮锅 Lv.1｜鱼类 + 鱼类｜恢复40力气'],
+ ['菌菇汤','煮锅 Lv.1｜蘑菇 + 蘑菇｜恢复30力气'],
+ ['天然沙拉','煮锅 Lv.1｜水果或鲜花 + 蘑菇｜恢复35力气'],
+ ['蒸海鲜','煮锅 Lv.2｜海鲜 + 海鲜｜恢复45力气'],
+ ['谷物粥','煮锅 Lv.2｜谷物 + 谷物｜恢复40力气；大力敲伐一阶'],
+ ['炒蟹贝','煮锅 Lv.2｜蟹 + 贝类｜恢复45力气'],
+ ['靓仔鱼虾汤','煮锅 Lv.2｜海鱼 + 虾｜恢复40力气'],
+ ['菌菇鲜鱼羹','煮锅 Lv.2｜蘑菇 + 鱼类｜恢复40力气'],
+ ['海鲜粥','煮锅 Lv.2｜海鲜 + 谷物｜恢复45力气'],
+ ['汤汁番茄鱼','煮锅 Lv.2｜番茄 + 淡水鱼｜恢复45力气'],
+ ['海胆龙虾汤','煮锅 Lv.2｜海胆 + 龙虾｜恢复40力气'],
+ ['鲜果叻沙海鲜','煮锅 Lv.2｜水果 + 海鲜｜恢复45力气'],
+ ['炒鲜蔬','煮锅 Lv.3｜蔬菜 + 蔬菜｜恢复40力气；大力播洒一阶'],
+ ['番茄龙虾汤','煮锅 Lv.3｜番茄 + 龙虾｜恢复40力气；大力播洒一阶'],
+ ['乡野粥','煮锅 Lv.3｜蔬菜 + 谷物｜恢复40力气'],
+ ['拾贝粥','煮锅 Lv.3｜贝类 + 谷物｜恢复45力气'],
+ ['果香鱼壶','煮锅 Lv.3｜水果 + 紫色品质鱼类｜恢复70力气；钓鱼之力一阶'],
+ ['绚烂果汁','榨汁机 Lv.3｜水果 + 水果｜恢复30力气'],
+ ['恬恬米果酿','榨汁机 Lv.3｜水果 + 谷物｜恢复35力气'],
+ ['青蔬果汁','榨汁机 Lv.3｜水果 + 蔬菜｜恢复35力气'],
+ ['甘蔬米酪','榨汁机 Lv.3｜水稻 + 蔬菜｜恢复35力气'],
+ ['海鲜大铺面','煮锅 Lv.3｜紫色品质海鲜 + 小麦｜恢复70力气；轻盈潜行一阶'],
+ ['暖暖阳汤面','煮锅 Lv.3｜小麦 + 小麦｜恢复40力气'],
+ ['乡蔬小麦面','煮锅 Lv.3｜小麦 + 蔬菜｜恢复40力气'],
+ ['菠萝烩饭','煮锅 Lv.4｜紫色品质菠萝 + 谷物｜恢复60力气；快速翻土一阶'],
+ ['胡萝卜炖肉','煮锅 Lv.4｜紫色品质胡萝卜 + 肉｜恢复50力气；大力敲伐一阶'],
+ ['肉饼蒸蛋','煮锅 Lv.4｜肉 + 蛋｜恢复35力气'],
+ ['蔬山土豆泥','煮锅 Lv.4｜紫色品质土豆 + 蔬菜｜恢复60力气'],
+ ['绵绵麦奶','榨汁机 Lv.4｜紫色品质谷物 + 奶｜恢复50力气；快速翻土一阶'],
+ ['花果罐罐奶','榨汁机 Lv.4｜奶 + 水果或鲜花｜恢复35力气'],
+ ['烈火萝萝','榨汁机 Lv.4｜菠萝 + 胡萝卜｜恢复35力气'],
+ ['果酥烤鱼','烤箱 Lv.4｜水果 + 紫色品质鱼类｜恢复70力气；钓鱼之力一阶'],
+ ['菠香煨鱼串','烤箱 Lv.4｜鱼类 + 菠萝｜恢复45力气'],
+ ['鱼香焗饭','烤箱 Lv.4｜鱼类 + 谷物｜恢复45力气'],
+ ['蔬风烤鱼','烤箱 Lv.4｜淡水鱼 + 蔬菜｜恢复45力气'],
+ ['海烩焗饭','烤箱 Lv.4｜紫色品质海鲜 + 谷物｜恢复70力气；轻盈潜行一阶'],
+ ['炽汁多果烤串','烤箱 Lv.4｜水果 + 水果｜恢复30力气'],
+ ['麦烘蛋糕','烤箱 Lv.4｜谷物 + 蛋｜恢复35力气'],
+ ['烤米布丁','烤箱 Lv.4｜水稻 + 奶｜恢复35力气；大力敲伐一阶'],
+ ['番茄烤薯饼','烤箱 Lv.4｜土豆 + 番茄｜恢复35力气'],
+ ['沁凉水果面','煮锅 Lv.4｜水果 + 紫色品质小麦｜恢复60力气；大力播洒一阶'],
+ ['四时蔬果汤','煮锅 Lv.4｜紫色品质水果 + 蔬菜｜恢复50力气；快速翻土一阶'],
+ ['家常什锦砂锅','煮锅｜自由保底菜｜两份素食或荤食食材｜恢复30力气'],
+ ['珍稀什锦砂锅','煮锅｜自由保底菜｜紫色品质食材｜恢复50力气；钓鱼之力一阶'],
+ ['梦幻什锦砂锅','煮锅｜自由保底菜｜金色品质食材｜恢复110力气；轻盈潜行二阶'],
+ ['握鱼大手卷','煮锅 Lv.5｜海鱼 + 蔬菜 + 紫色品质水稻｜恢复90力气；快速翻土二阶'],
+ ['晶彩蒸鱼饭','煮锅 Lv.5｜紫色品质淡水鱼 + 水稻 + 蔬菜｜恢复90力气；钓鱼之力二阶'],
+ ['裹裹虾炸鱼','煮锅 Lv.5｜鱼类 + 谷物 + 紫色品质虾｜恢复80力气；钓鱼之力一阶'],
+ ['恰卡贝羹','煮锅 Lv.5｜辣椒 + 蔬菜 + 紫色品质贝类｜恢复80力气；快速翻土一阶'],
+ ['莎莎酱辣卷饼','煮锅 Lv.5｜紫色品质辣椒 + 肉 + 谷物｜恢复70力气；大力播洒一阶'],
+ ['漫香果麦奶','榨汁机 Lv.5｜紫色品质水果 + 小麦 + 奶｜恢复60力气；快乐传递一阶'],
+ ['禾夏米麦奶','榨汁机 Lv.5｜小麦 + 水稻 + 奶｜恢复45力气'],
+ ['珍蔬麦饮','榨汁机 Lv.5｜小麦 + 紫色品质蔬菜 + 小麦｜恢复70力气；大力播洒一阶'],
+ ['多彩萃蔬汁','榨汁机 Lv.5｜红色水果 + 绿色蔬菜 + 黄色水果｜恢复50力气'],
+ ['炙鱼烤虾贝','烤箱 Lv.5｜紫色品质海鱼 + 虾 + 贝类｜恢复80力气；钓鱼之力一阶'],
+ ['番茄炸鱼披萨','烤箱 Lv.5｜番茄 + 鱼类 + 小麦｜恢复60力气；钓鱼之力一阶'],
+ ['海岸风情烤串','烤箱 Lv.5｜紫色品质海鲜 + 水果 + 肉｜恢复70力气；轻盈潜行一阶'],
+ ['蘑菇果蔬烤串','烤箱 Lv.5｜蘑菇 + 蔬菜 + 水果｜恢复40力气'],
+ ['香米糕','烤箱 Lv.5｜谷物 + 水稻 + 奶｜恢复50力气；快乐传递一阶'],
+ ['果味爆米花','烤箱 Lv.5｜玉米 + 红色水果 + 黄色水果｜恢复50力气'],
+ ['鱼蔬大拉面','煮锅 Lv.5｜鱼类 + 蔬菜 + 紫色品质小麦｜恢复90力气；快速翻土二阶'],
+ ['甜瓜珍色花茶','煮锅 Lv.6｜甜瓜 + 紫色品质鲜花 + 甜瓜｜恢复70力气；大力播洒一阶'],
+ ['满满大烩菜','煮锅 Lv.6｜蘑菇 + 紫色品质玉米 + 蔬菜｜恢复70力气；快速翻土一阶'],
+ ['花香蜜瓜派','烤箱 Lv.6｜紫色品质甜瓜 + 小麦 + 鲜花｜恢复70力气；大力播洒一阶'],
+ ['鲜笃鱼汤','煮锅 Lv.6｜竹笋 + 蔬菜 + 紫色品质鱼类｜恢复80力气；钓鱼之力一阶'],
+ ['珍蟹腌笃鲜','煮锅 Lv.6｜紫色品质蟹 + 竹笋 + 竹笋｜恢复80力气；大力敲伐一阶'],
+ ['茄茄擂辣饭','煮锅 Lv.6｜紫色品质茄子 + 辣椒 + 水稻｜恢复70力气；大力播洒一阶'],
+ ['健康金玉沙拉','煮锅 Lv.6｜番茄 + 紫色品质黄瓜 + 卷心菜｜恢复80力气；大力播洒一阶'],
+ ['无限卷心暖汤锅','煮锅 Lv.6｜紫色品质卷心菜 + 肉 + 大蒜｜恢复60力气；快速翻土一阶']
+ ].forEach(s=>add('recipe',s[0],s[1],'','料理台','已核验配方','🍲'));
+
+ // Friends: 19 public 1.0 character records. Description includes known encounter clue, not assumed gift preference.
+ [
+ ['艾莎莎尼','建造星球站点：碎贝壳×4、珊瑚枝×4。','星球站点','主线服务角色'],
+ ['莫白','开局主线角色；涉及第一间房屋建造、扩建与友邻入住。','','主线服务角色'],
+ ['云果','开局可遇见的腼腆种植家；苹果或竹子可作为送礼尝试。','','开局友邻'],
+ ['墨尔斯','负责生态缸、万象馆与自然馆相关功能。','','主线服务角色'],
+ ['格连','经营格连小店；商店、今日菜市与材料购买相关。','','主线服务角色'],
+ ['伊佐奇','禾夏开局在家园遇到；塔法开局可到禾夏 H83 区寻找。亲密度3级可邀请入住，8级解锁斗虫对战。','禾夏 / H83','可入住友邻'],
+ ['萨飞里','塔法开局在山下怪树附近遇到；禾夏开局可到塔法 T31 区寻找。亲密度3级可入住，5级解锁合作探险。','塔法 / T31','可入住友邻'],
+ ['缇卡','在塔法星海遇见；回家园寻找遗失的大剪刀。亲密度4级解锁除草互动。','塔法星海','可入住友邻'],
+ ['鹊可','在家园跟进拍照备忘，提交植物、生物和房屋照片。','家园','可入住友邻'],
+ ['娜洛','从星球站点前往星空街市绿顶小屋寻找。','星空街市','街市友邻'],
+ ['多杰朗','在禾夏星海遇见；相关任务需要新雨遮阳帽。','禾夏星海','可入住友邻'],
+ ['蛮蛮','在禾夏星海遇见；带6个碎木修复木人桩。亲密度6级解锁咏春切磋。','禾夏星海','可入住友邻'],
+ ['哈佩诺','在塔法星海巡查车附近遇见。','塔法星海','可入住友邻'],
+ ['热贝尔','沐雪季禾夏 H84 区星屿寻找；赛季期间完成两次相遇并达到亲密度2级。','禾夏 H84 / 沐雪季','赛季友邻'],
+ ['绵朵莉','沐雪季禾夏 H84 区星屿寻找；赛季期间完成两次相遇并达到亲密度2级。喜爱杂草。','禾夏 H84 / 沐雪季','赛季友邻'],
+ ['鹤玉','沐雪季禾夏 H84 区星屿寻找；赛季期间完成两次相遇并达到亲密度2级。','禾夏 H84 / 沐雪季','赛季友邻'],
+ ['菲乐','首次到星空街市登记星球并领取站牌；后续可领取寄售架。','星空街市','街市友邻'],
+ ['西薇','在星空街市西侧，用街乐果冻换礼帽魔术券并参与猜数字。','星空街市','街市友邻'],
+ ['阿莱','在星空街市中央舞台参与节奏挑战与梗力收购。','星空街市','街市友邻']
+ ].forEach(s=>add('neighbor',s[0],s[1],'',s[2],s[3],'🧑‍🤝‍🧑'));
+
+ // 14 flower species and all listed color variants (93 total).
+ const flowers=[
+ ['百合','禾夏·格连商店',['白','黄','青','灿黄','紫霞','黑绒']],
+ ['雏菊','禾夏·格连商店',['白','黄','青','淡粉','青夏','堇紫']],
+ ['月季','禾夏·格连商店',['粉','蓝','青','紫霞','奶黄','黑绒']],
+ ['向日葵','塔法·格连商店',['红','黄','绿','炽橙','奶黄','淡粉']],
+ ['帝王花','塔法·格连商店',['紫','白','红','奶桃','瑰茶','炽霞']],
+ ['朱顶红','塔法·格连商店',['橘','红','白','雀黄','奶桃','青夏']],
+ ['风铃草','禾夏星海旅行',['白','青','黄','浅粉','淡蓝','绯粉','星漫']],
+ ['小丽花','禾夏星海旅行',['黄','橙','青','淡粉','奶黄','嫣紫','奶桃']],
+ ['紫罗兰','禾夏星海旅行',['紫','粉','青','嫣红','鹅黄','嫣夜','雾绒','星什']],
+ ['百子莲','塔法星海旅行',['蓝','紫','白','蓝白','奶桃','摇蓝','黑绒']],
+ ['美人蕉','塔法星海旅行',['橙','黄','红','炽金','奶桃','玉金','香槟']],
+ ['大花马齿苋','塔法星海旅行',['白','紫','黄','嫣红','炽橙','奶桃','霞粉','绮霞']],
+ ['冰凌花','沐雪季星屿',['橙','红','白','奶黄','奶桃','浅蓝','寒霜']],
+ ['矮牵牛','来源待核对',['白','红','紫','浅紫','朝颜','浅蓝']]
+ ];
+ flowers.forEach(([species,source,colors])=>colors.forEach(color=>add('flower',color+species,`花系：${species}；颜色：${color}。来源/获取：${source}。同品种花株按已核实杂交机制相邻种植、浇水并留出新苗空位；具体亲本组合请在配方详情中补录。`,'',source,'花色图鉴','🌸')));
+
+ // Verified examples for creature conditions; this is a starter subset, not the full 97.
+ [
+ ['步甲虫','草地；全天、全年、任意天气；禾夏/塔法。用捕虫网捕捉。','全年','禾夏 / 塔法','昆虫 · 草地','🐞'],
+ ['疆星步甲','草地；全天、全年、任意天气；禾夏/塔法。深蓝背甲，使用捕虫网。','全年','禾夏 / 塔法','昆虫 · 草地','🪲'],
+ ['肥角锹甲','禾夏草地；全天、全年、任意天气。使用捕虫网。','全年','禾夏','昆虫 · 草地','🪲'],
+ ['天蓝豆娘','空中；夜晚、雨天、全年；全地区。使用捕虫网。','全年','全地区','昆虫 · 空中','🦋'],
+ ['纱钩蛾','树干；夜晚、全年、任意天气；全地区。使用捕虫网。','全年','全地区','昆虫 · 树干','🦋'],
+ ['蚕蛾','树干；夜晚、全年、任意天气；全地区。使用捕虫网。','全年','全地区','昆虫 · 树干','🦋'],
+ ['大黑鳃金龟','作物附近；全天、全年、任意天气；全地区。使用捕虫网。','全年','全地区','昆虫 · 作物附近','🪲'],
+ ['矮酸臭蚁','草地；全天、冬季、任意天气；全地区。使用捕虫网。','冬季','全地区','昆虫 · 草地','🐜'],
+ ['银目天蚕蛾','空中；全天、冬季、任意天气；禾夏。使用捕虫网。','冬季','禾夏','昆虫 · 空中','🦋'],
+ ['姬蓝星天牛','树干；全天、冬季、雪天；全地区。使用捕虫网。','冬季','全地区','昆虫 · 树干','🪲'],
+ ['弧丽金龟','树干；全天、全年、任意天气；全地区。使用捕虫网。','全年','全地区','昆虫 · 树干','🪲'],
+ ['萨维奇锯锹','塔法空中；全天、全年、任意天气。使用捕虫网。','全年','塔法','昆虫 · 空中','🪲']
+ ].forEach(s=>add('creature',s[0],s[1],s[2],s[3],s[4],s[5]));
+
+ const existingIds=new Set(entries.map(x=>x.id));
+ entries=[...seed.filter(x=>!existingIds.has(x.id)),...entries];
+ localStorage.setItem(key,JSON.stringify(entries));
+ localStorage.setItem('starryValleyPublicSeed_v1','1');
+}
+
+
+// Imported from the user's uploaded recipe chart pages 1–10/18.
+(function importImageRecipes(){
+ const marker='starry_public_recipe_images_pages_1_10_v1';
+ if(localStorage.getItem(marker)==='done') return;
+ const imported=[{"name": "馥郁瓜果茶", "level": 1, "tool": "煮锅", "ingredients": "水果 + 水果", "quality": "蓝品", "power": "30", "effect": "", "desc": "食材配方：水果 + 水果｜成品品质：蓝品｜恢复力气：+30"}, {"name": "和煦花果茶", "level": 1, "tool": "煮锅", "ingredients": "水果或鲜花 + 鲜花", "quality": "蓝品", "power": "30", "effect": "", "desc": "食材配方：水果或鲜花 + 鲜花｜成品品质：蓝品｜恢复力气：+30"}, {"name": "天然沙拉", "level": 1, "tool": "煮锅", "ingredients": "水果或鲜花 + 蘑菇", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：水果或鲜花 + 蘑菇｜成品品质：蓝品｜恢复力气：+35"}, {"name": "菌菇汤", "level": 1, "tool": "煮锅", "ingredients": "蘑菇 + 蘑菇", "quality": "蓝品", "power": "30", "effect": "", "desc": "食材配方：蘑菇 + 蘑菇｜成品品质：蓝品｜恢复力气：+30"}, {"name": "时鱼汤", "level": 1, "tool": "煮锅", "ingredients": "鱼类 + 鱼类", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：鱼类 + 鱼类｜成品品质：蓝品｜恢复力气：+40"}, {"name": "鲜果叻沙海鲜", "level": 2, "tool": "煮锅", "ingredients": "水果 + 海鲜", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：水果 + 海鲜｜成品品质：蓝品｜恢复力气：+45"}, {"name": "海胆龙虾汤", "level": 2, "tool": "煮锅", "ingredients": "海胆 + 龙虾类", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：海胆 + 龙虾类｜成品品质：蓝品｜恢复力气：+40"}, {"name": "靓仔鱼虾汤", "level": 2, "tool": "煮锅", "ingredients": "海鱼 + 虾类", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：海鱼 + 虾类｜成品品质：蓝品｜恢复力气：+40"}, {"name": "蒸海鲜", "level": 2, "tool": "煮锅", "ingredients": "海鲜 + 海鲜", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：海鲜 + 海鲜｜成品品质：蓝品｜恢复力气：+45"}, {"name": "海鲜粥", "level": 2, "tool": "煮锅", "ingredients": "海鲜 + 谷物", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：海鲜 + 谷物｜成品品质：蓝品｜恢复力气：+45"}, {"name": "汤汁番茄鱼", "level": 2, "tool": "煮锅", "ingredients": "番茄 + 河鱼", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：番茄 + 河鱼｜成品品质：蓝品｜恢复力气：+45"}, {"name": "菌菇鲜鱼羹", "level": 2, "tool": "煮锅", "ingredients": "蘑菇 + 鱼类", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：蘑菇 + 鱼类｜成品品质：蓝品｜恢复力气：+40"}, {"name": "炒蟹贝", "level": 2, "tool": "煮锅", "ingredients": "蟹类 + 贝类", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：蟹类 + 贝类｜成品品质：蓝品｜恢复力气：+45"}, {"name": "谷物粥", "level": 2, "tool": "煮锅", "ingredients": "谷物 + 谷物", "quality": "蓝品", "power": "40", "effect": "大力敲伐一阶 · 6次", "desc": "食材配方：谷物 + 谷物｜成品品质：蓝品｜恢复力气：+40｜特殊效果/获取说明：大力敲伐一阶 · 6次"}, {"name": "暖暖阳汤面", "level": 3, "tool": "煮锅", "ingredients": "小麦 + 小麦", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：小麦 + 小麦｜成品品质：蓝品｜恢复力气：+40"}, {"name": "乡蔬小麦面", "level": 3, "tool": "煮锅", "ingredients": "小麦 + 蔬菜", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：小麦 + 蔬菜｜成品品质：蓝品｜恢复力气：+40"}, {"name": "果香鱼壶", "level": 3, "tool": "煮锅", "ingredients": "水果 + 紫色鱼类", "quality": "紫品", "power": "70", "effect": "钓鱼之力一阶 · 25秒", "desc": "食材配方：水果 + 紫色鱼类｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：钓鱼之力一阶 · 25秒"}, {"name": "海鲜大铺面", "level": 3, "tool": "煮锅", "ingredients": "紫色海鲜 + 小麦", "quality": "紫品", "power": "70", "effect": "轻盈潜行一阶 · 25秒", "desc": "食材配方：紫色海鲜 + 小麦｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：轻盈潜行一阶 · 25秒"}, {"name": "番茄龙虾汤", "level": 3, "tool": "煮锅", "ingredients": "番茄 + 龙虾类", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：番茄 + 龙虾类｜成品品质：蓝品｜恢复力气：+40"}, {"name": "炒鲜蔬", "level": 3, "tool": "煮锅", "ingredients": "蔬菜 + 蔬菜", "quality": "蓝品", "power": "40", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：蔬菜 + 蔬菜｜成品品质：蓝品｜恢复力气：+40｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "乡野粥", "level": 3, "tool": "煮锅", "ingredients": "蔬菜 + 谷物", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：蔬菜 + 谷物｜成品品质：蓝品｜恢复力气：+40"}, {"name": "拾贝粥", "level": 3, "tool": "煮锅", "ingredients": "贝类 + 谷物", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：贝类 + 谷物｜成品品质：蓝品｜恢复力气：+45"}, {"name": "绚烂果汁", "level": 3, "tool": "榨汁机", "ingredients": "水果 + 水果", "quality": "蓝品", "power": "30", "effect": "", "desc": "食材配方：水果 + 水果｜成品品质：蓝品｜恢复力气：+30"}, {"name": "恬恬米果酿", "level": 3, "tool": "榨汁机", "ingredients": "水果 + 谷物", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：水果 + 谷物｜成品品质：蓝品｜恢复力气：+35"}, {"name": "青蔬果汁", "level": 3, "tool": "榨汁机", "ingredients": "水果 + 蔬菜", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：水果 + 蔬菜｜成品品质：蓝品｜恢复力气：+35"}, {"name": "甘蔬米酪", "level": 3, "tool": "榨汁机", "ingredients": "稻米 + 蔬菜", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：稻米 + 蔬菜｜成品品质：蓝品｜恢复力气：+35"}, {"name": "蔬山土豆泥", "level": 4, "tool": "煮锅", "ingredients": "紫色土豆 + 蔬菜", "quality": "紫品", "power": "60", "effect": "", "desc": "食材配方：紫色土豆 + 蔬菜｜成品品质：紫品｜恢复力气：+60"}, {"name": "沁凉水果面", "level": 4, "tool": "煮锅", "ingredients": "水果 + 紫色小麦", "quality": "紫品", "power": "60", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：水果 + 紫色小麦｜成品品质：紫品｜恢复力气：+60｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "四时蔬果汤", "level": 4, "tool": "煮锅", "ingredients": "紫色水果 + 蔬菜", "quality": "紫品", "power": "50", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：紫色水果 + 蔬菜｜成品品质：紫品｜恢复力气：+50｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "肉饼蒸蛋", "level": 4, "tool": "煮锅", "ingredients": "肉 + 蛋", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：肉 + 蛋｜成品品质：蓝品｜恢复力气：+35"}, {"name": "胡萝卜炖肉", "level": 4, "tool": "煮锅", "ingredients": "紫色胡萝卜 + 肉", "quality": "紫品", "power": "50", "effect": "大力敲伐一阶 · 6次", "desc": "食材配方：紫色胡萝卜 + 肉｜成品品质：紫品｜恢复力气：+50｜特殊效果/获取说明：大力敲伐一阶 · 6次"}, {"name": "菠萝烩饭", "level": 4, "tool": "煮锅", "ingredients": "紫色菠萝 + 谷物", "quality": "紫品", "power": "60", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：紫色菠萝 + 谷物｜成品品质：紫品｜恢复力气：+60｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "花果罐罐奶", "level": 4, "tool": "榨汁机", "ingredients": "奶 + 水果或鲜花", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：奶 + 水果或鲜花｜成品品质：蓝品｜恢复力气：+35"}, {"name": "烈火萝萝", "level": 4, "tool": "榨汁机", "ingredients": "菠萝 + 胡萝卜", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：菠萝 + 胡萝卜｜成品品质：蓝品｜恢复力气：+35"}, {"name": "绵绵麦奶", "level": 4, "tool": "榨汁机", "ingredients": "紫色谷物 + 奶", "quality": "紫品", "power": "50", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：紫色谷物 + 奶｜成品品质：紫品｜恢复力气：+50｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "番茄烤薯饼", "level": 4, "tool": "烤箱", "ingredients": "土豆 + 番茄", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：土豆 + 番茄｜成品品质：蓝品｜恢复力气：+35"}, {"name": "果酥烤鱼", "level": 4, "tool": "烤箱", "ingredients": "水果 + 紫色鱼类", "quality": "紫品", "power": "70", "effect": "钓鱼之力一阶 · 25秒", "desc": "食材配方：水果 + 紫色鱼类｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：钓鱼之力一阶 · 25秒"}, {"name": "炽汁多果烤串", "level": 4, "tool": "烤箱", "ingredients": "水果 + 水果", "quality": "蓝品", "power": "30", "effect": "", "desc": "食材配方：水果 + 水果｜成品品质：蓝品｜恢复力气：+30"}, {"name": "蔬风烤鱼", "level": 4, "tool": "烤箱", "ingredients": "河鱼 + 蔬菜", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：河鱼 + 蔬菜｜成品品质：蓝品｜恢复力气：+45"}, {"name": "海烩焗饭", "level": 4, "tool": "烤箱", "ingredients": "紫色海鲜 + 谷物", "quality": "紫品", "power": "70", "effect": "轻盈潜行一阶 · 25秒", "desc": "食材配方：紫色海鲜 + 谷物｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：轻盈潜行一阶 · 25秒"}, {"name": "烤米布丁", "level": 4, "tool": "烤箱", "ingredients": "稻米 + 奶", "quality": "蓝品", "power": "35", "effect": "大力敲伐一阶 · 6次", "desc": "食材配方：稻米 + 奶｜成品品质：蓝品｜恢复力气：+35｜特殊效果/获取说明：大力敲伐一阶 · 6次"}, {"name": "麦烘蛋糕", "level": 4, "tool": "烤箱", "ingredients": "谷物 + 蛋", "quality": "蓝品", "power": "35", "effect": "", "desc": "食材配方：谷物 + 蛋｜成品品质：蓝品｜恢复力气：+35"}, {"name": "菠香煨鱼串", "level": 4, "tool": "烤箱", "ingredients": "鱼类 + 菠萝", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：鱼类 + 菠萝｜成品品质：蓝品｜恢复力气：+45"}, {"name": "鱼香焗饭", "level": 4, "tool": "烤箱", "ingredients": "鱼类 + 谷物", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：鱼类 + 谷物｜成品品质：蓝品｜恢复力气：+45"}, {"name": "晶彩蒸鱼饭", "level": 5, "tool": "煮锅", "ingredients": "紫色河鱼 + 稻米 + 蔬菜", "quality": "紫品", "power": "90", "effect": "钓鱼之力二阶 · 40秒", "desc": "食材配方：紫色河鱼 + 稻米 + 蔬菜｜成品品质：紫品｜恢复力气：+90｜特殊效果/获取说明：钓鱼之力二阶 · 40秒"}, {"name": "握鱼大手卷", "level": 5, "tool": "煮锅", "ingredients": "海鱼 + 蔬菜 + 紫色稻米", "quality": "紫品", "power": "90", "effect": "快速翻土二阶 · 70秒", "desc": "食材配方：海鱼 + 蔬菜 + 紫色稻米｜成品品质：紫品｜恢复力气：+90｜特殊效果/获取说明：快速翻土二阶 · 70秒"}, {"name": "恰卡贝羹", "level": 5, "tool": "煮锅", "ingredients": "辣椒 + 蔬菜 + 紫色贝类", "quality": "紫品", "power": "80", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：辣椒 + 蔬菜 + 紫色贝类｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "莎莎酱辣卷饼", "level": 5, "tool": "煮锅", "ingredients": "紫色辣椒 + 肉 + 谷物", "quality": "紫品", "power": "70", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：紫色辣椒 + 肉 + 谷物｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "裹裹虾炸鱼", "level": 5, "tool": "煮锅", "ingredients": "鱼类 + 谷物 + 紫色虾类", "quality": "紫品", "power": "80", "effect": "钓鱼之力一阶 · 25秒", "desc": "食材配方：鱼类 + 谷物 + 紫色虾类｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：钓鱼之力一阶 · 25秒"}, {"name": "鱼蔬大拉面", "level": 5, "tool": "煮锅", "ingredients": "鱼类 + 蔬菜 + 紫色小麦", "quality": "紫品", "power": "90", "effect": "快速翻土二阶 · 70秒", "desc": "食材配方：鱼类 + 蔬菜 + 紫色小麦｜成品品质：紫品｜恢复力气：+90｜特殊效果/获取说明：快速翻土二阶 · 70秒"}, {"name": "炙鱼烤虾贝", "level": 5, "tool": "烤箱", "ingredients": "紫色海鱼 + 虾类 + 贝类", "quality": "紫品", "power": "80", "effect": "钓鱼之力一阶 · 25秒", "desc": "食材配方：紫色海鱼 + 虾类 + 贝类｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：钓鱼之力一阶 · 25秒"}, {"name": "海岸风情烤串", "level": 5, "tool": "烤箱", "ingredients": "紫色海鲜 + 水果 + 肉", "quality": "紫品", "power": "70", "effect": "轻盈潜行一阶 · 25秒", "desc": "食材配方：紫色海鲜 + 水果 + 肉｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：轻盈潜行一阶 · 25秒"}, {"name": "果味爆米花", "level": 5, "tool": "烤箱", "ingredients": "玉米 + 红色水果 + 黄色水果", "quality": "蓝品", "power": "50", "effect": "玉米、苹果、芒果各放1份，顺序不要更换", "desc": "食材配方：玉米 + 红色水果 + 黄色水果｜成品品质：蓝品｜恢复力气：+50｜特殊效果/获取说明：玉米、苹果、芒果各放1份，顺序不要更换"}, {"name": "番茄炸鱼披萨", "level": 5, "tool": "烤箱", "ingredients": "番茄 + 鱼类 + 小麦", "quality": "蓝品", "power": "60", "effect": "钓鱼之力一阶 · 25秒", "desc": "食材配方：番茄 + 鱼类 + 小麦｜成品品质：蓝品｜恢复力气：+60｜特殊效果/获取说明：钓鱼之力一阶 · 25秒"}, {"name": "蘑菇果蔬烤串", "level": 5, "tool": "烤箱", "ingredients": "蘑菇 + 蔬菜 + 水果", "quality": "蓝品", "power": "40", "effect": "", "desc": "食材配方：蘑菇 + 蔬菜 + 水果｜成品品质：蓝品｜恢复力气：+40"}, {"name": "香米糕", "level": 5, "tool": "烤箱", "ingredients": "谷物 + 稻米 + 奶", "quality": "蓝品", "power": "50", "effect": "赠送回力一阶", "desc": "食材配方：谷物 + 稻米 + 奶｜成品品质：蓝品｜恢复力气：+50｜特殊效果/获取说明：赠送回力一阶"}, {"name": "禾夏米麦奶", "level": 5, "tool": "榨汁机", "ingredients": "小麦 + 稻米 + 奶", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：小麦 + 稻米 + 奶｜成品品质：蓝品｜恢复力气：+45"}, {"name": "珍蔬麦饮", "level": 5, "tool": "榨汁机", "ingredients": "小麦 + 紫色蔬菜 + 小麦", "quality": "紫品", "power": "70", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：小麦 + 紫色蔬菜 + 小麦｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "漫香果麦奶", "level": 5, "tool": "榨汁机", "ingredients": "紫色水果 + 小麦 + 奶", "quality": "紫品", "power": "60", "effect": "赠送回力一阶", "desc": "食材配方：紫色水果 + 小麦 + 奶｜成品品质：紫品｜恢复力气：+60｜特殊效果/获取说明：赠送回力一阶"}, {"name": "多彩萃蔬汁", "level": 5, "tool": "榨汁机", "ingredients": "红色水果 + 绿色蔬菜 + 黄色水果", "quality": "蓝品", "power": "50", "effect": "", "desc": "食材配方：红色水果 + 绿色蔬菜 + 黄色水果｜成品品质：蓝品｜恢复力气：+50"}, {"name": "无限卷心暖汤锅", "level": 6, "tool": "煮锅", "ingredients": "紫色卷心菜 + 肉 + 大蒜", "quality": "紫品", "power": "60", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：紫色卷心菜 + 肉 + 大蒜｜成品品质：紫品｜恢复力气：+60｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "辣龙虾过海", "level": 6, "tool": "煮锅", "ingredients": "水果 + 辣椒 + 紫色龙虾类", "quality": "紫品", "power": "90", "effect": "轻盈潜行二阶 · 40秒", "desc": "食材配方：水果 + 辣椒 + 紫色龙虾类｜成品品质：紫品｜恢复力气：+90｜特殊效果/获取说明：轻盈潜行二阶 · 40秒"}, {"name": "甜瓜珍色花茶", "level": 6, "tool": "煮锅", "ingredients": "甜瓜 + 紫色鲜花 + 甜瓜", "quality": "紫品", "power": "70", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：甜瓜 + 紫色鲜花 + 甜瓜｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "健康金玉沙拉", "level": 6, "tool": "煮锅", "ingredients": "番茄 + 紫色黄瓜 + 卷心菜", "quality": "紫品", "power": "80", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：番茄 + 紫色黄瓜 + 卷心菜｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "鲜笋鱼汤", "level": 6, "tool": "煮锅", "ingredients": "竹笋 + 蔬菜 + 紫色鱼类", "quality": "紫品", "power": "80", "effect": "钓鱼之力一阶 · 25秒", "desc": "食材配方：竹笋 + 蔬菜 + 紫色鱼类｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：钓鱼之力一阶 · 25秒"}, {"name": "茄茄擂辣饭", "level": 6, "tool": "煮锅", "ingredients": "紫色茄子 + 辣椒 + 稻米", "quality": "紫品", "power": "70", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：紫色茄子 + 辣椒 + 稻米｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "满满大烩菜", "level": 6, "tool": "煮锅", "ingredients": "蘑菇 + 紫色玉米 + 蔬菜", "quality": "紫品", "power": "70", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：蘑菇 + 紫色玉米 + 蔬菜｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "珍蟹腌笃鲜", "level": 6, "tool": "煮锅", "ingredients": "紫色蟹类 + 竹笋 + 竹笋", "quality": "紫品", "power": "80", "effect": "大力敲伐一阶 · 6次", "desc": "食材配方：紫色蟹类 + 竹笋 + 竹笋｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：大力敲伐一阶 · 6次"}, {"name": "草莓奶蛋糕", "level": 6, "tool": "烤箱", "ingredients": "奶 + 小麦 + 草莓", "quality": "蓝品", "power": "50", "effect": "赠送回力一阶", "desc": "食材配方：奶 + 小麦 + 草莓｜成品品质：蓝品｜恢复力气：+50｜特殊效果/获取说明：赠送回力一阶"}, {"name": "花香蜜瓜派", "level": 6, "tool": "烤箱", "ingredients": "紫色甜瓜 + 小麦 + 鲜花", "quality": "紫品", "power": "70", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：紫色甜瓜 + 小麦 + 鲜花｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "酥脆茄盒", "level": 6, "tool": "烤箱", "ingredients": "茄子 + 肉 + 谷物", "quality": "蓝品", "power": "45", "effect": "", "desc": "食材配方：茄子 + 肉 + 谷物｜成品品质：蓝品｜恢复力气：+45"}, {"name": "田园蔬荟披萨", "level": 6, "tool": "烤箱", "ingredients": "蘑菇 + 小麦 + 黄瓜", "quality": "蓝品", "power": "60", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：蘑菇 + 小麦 + 黄瓜｜成品品质：蓝品｜恢复力气：+60｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "塔法果一杯", "level": 6, "tool": "榨汁机", "ingredients": "仙人掌果 + 牛油果 + 芒果", "quality": "蓝品", "power": "40", "effect": "塔法果汁第一格先放仙人掌果", "desc": "食材配方：仙人掌果 + 牛油果 + 芒果｜成品品质：蓝品｜恢复力气：+40｜特殊效果/获取说明：塔法果汁第一格先放仙人掌果"}, {"name": "禾夏果米酿", "level": 6, "tool": "榨汁机", "ingredients": "稻米 + 苹果 + 李子", "quality": "蓝品", "power": "50", "effect": "", "desc": "食材配方：稻米 + 苹果 + 李子｜成品品质：蓝品｜恢复力气：+50"}, {"name": "禾夏果一杯", "level": 6, "tool": "榨汁机", "ingredients": "苹果 + 李子 + 甜瓜", "quality": "蓝品", "power": "40", "effect": "禾夏果汁第一格先放苹果", "desc": "食材配方：苹果 + 李子 + 甜瓜｜成品品质：蓝品｜恢复力气：+40｜特殊效果/获取说明：禾夏果汁第一格先放苹果"}, {"name": "莓莓花乳", "level": 6, "tool": "榨汁机", "ingredients": "紫色草莓 + 鲜花 + 奶", "quality": "紫品", "power": "60", "effect": "赠送回力一阶", "desc": "食材配方：紫色草莓 + 鲜花 + 奶｜成品品质：紫品｜恢复力气：+60｜特殊效果/获取说明：赠送回力一阶"}, {"name": "果蔬沙拉", "level": 7, "tool": "煮锅", "ingredients": "水果 + 黄瓜 + 胡萝卜", "quality": "蓝品", "power": "60", "effect": "", "desc": "食材配方：水果 + 黄瓜 + 胡萝卜｜成品品质：蓝品｜恢复力气：+60"}, {"name": "刺锅海胆蒸蛋", "level": 7, "tool": "煮锅", "ingredients": "紫色海胆 + 蟹类 + 蛋", "quality": "紫品", "power": "70", "effect": "轻盈潜行一阶 · 25秒", "desc": "食材配方：紫色海胆 + 蟹类 + 蛋｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：轻盈潜行一阶 · 25秒"}, {"name": "梦幻三仙过海鱼", "level": 7, "tool": "煮锅", "ingredients": "金色海鱼 + 蘑菇 + 番茄", "quality": "金品", "power": "130", "effect": "钓鱼之力三阶 · 60秒", "desc": "食材配方：金色海鱼 + 蘑菇 + 番茄｜成品品质：金品｜恢复力气：+130｜特殊效果/获取说明：钓鱼之力三阶 · 60秒"}, {"name": "莓果拌拌碗", "level": 7, "tool": "煮锅", "ingredients": "火龙果 + 蓝莓 + 奶", "quality": "蓝品", "power": "50", "effect": "赠送回力一阶", "desc": "食材配方：火龙果 + 蓝莓 + 奶｜成品品质：蓝品｜恢复力气：+50｜特殊效果/获取说明：赠送回力一阶"}, {"name": "番笋红宋汤", "level": 7, "tool": "煮锅", "ingredients": "紫色番茄 + 竹笋 + 土豆", "quality": "紫品", "power": "70", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：紫色番茄 + 竹笋 + 土豆｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "梦幻锦绣香蔬宴", "level": 7, "tool": "煮锅", "ingredients": "竹笋 + 金色蔬菜 + 鲜花", "quality": "金品", "power": "140", "effect": "快速翻土二阶 · 70秒", "desc": "食材配方：竹笋 + 金色蔬菜 + 鲜花｜成品品质：金品｜恢复力气：+140｜特殊效果/获取说明：快速翻土二阶 · 70秒"}, {"name": "蒜香流心奶面包", "level": 7, "tool": "烤箱", "ingredients": "紫色大蒜 + 谷物 + 奶", "quality": "紫品", "power": "50", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：紫色大蒜 + 谷物 + 奶｜成品品质：紫品｜恢复力气：+50｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "美味海风披萨", "level": 7, "tool": "烤箱", "ingredients": "海鲜 + 蔬菜 + 紫色小麦", "quality": "紫品", "power": "110", "effect": "快速翻土二阶 · 70秒", "desc": "食材配方：海鲜 + 蔬菜 + 紫色小麦｜成品品质：紫品｜恢复力气：+110｜特殊效果/获取说明：快速翻土二阶 · 70秒"}, {"name": "蓝莓厚乳松饼", "level": 7, "tool": "烤箱", "ingredients": "紫色蓝莓 + 小麦 + 奶", "quality": "紫品", "power": "70", "effect": "快速翻土一阶 · 40秒", "desc": "食材配方：紫色蓝莓 + 小麦 + 奶｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：快速翻土一阶 · 40秒"}, {"name": "梦幻奇迹蒜龙虾", "level": 7, "tool": "烤箱", "ingredients": "金色龙虾类 + 蔬菜 + 大蒜", "quality": "金品", "power": "140", "effect": "轻盈潜行三阶 · 60秒", "desc": "食材配方：金色龙虾类 + 蔬菜 + 大蒜｜成品品质：金品｜恢复力气：+140｜特殊效果/获取说明：轻盈潜行三阶 · 60秒"}, {"name": "火龙果芒酪酪", "level": 7, "tool": "榨汁机", "ingredients": "紫色火龙果 + 芒果 + 奶", "quality": "紫品", "power": "60", "effect": "大力播洒一阶 · 4次", "desc": "食材配方：紫色火龙果 + 芒果 + 奶｜成品品质：紫品｜恢复力气：+60｜特殊效果/获取说明：大力播洒一阶 · 4次"}, {"name": "梦幻蒜辣蟹肉煲", "level": 8, "tool": "煮锅", "ingredients": "大蒜 + 辣椒 + 肉 + 金色蟹类", "quality": "金品", "power": "190", "effect": "轻盈潜行三阶 · 60秒", "desc": "食材配方：大蒜 + 辣椒 + 肉 + 金色蟹类｜成品品质：金品｜恢复力气：+190｜特殊效果/获取说明：轻盈潜行三阶 · 60秒"}, {"name": "年糕蔬菇面", "level": 8, "tool": "煮锅", "ingredients": "小麦 + 稻米 + 蘑菇 + 蔬菜", "quality": "蓝品", "power": "80", "effect": "大力敲伐一阶 · 6次", "desc": "食材配方：小麦 + 稻米 + 蘑菇 + 蔬菜｜成品品质：蓝品｜恢复力气：+80｜特殊效果/获取说明：大力敲伐一阶 · 6次"}, {"name": "梦幻双色升鱼筐", "level": 8, "tool": "煮锅", "ingredients": "金色河鱼 + 绿色蔬菜 + 红色蔬菜", "quality": "金品", "power": "140", "effect": "钓鱼之力三阶 · 60秒", "desc": "食材配方：金色河鱼 + 绿色蔬菜 + 红色蔬菜｜成品品质：金品｜恢复力气：+140｜特殊效果/获取说明：钓鱼之力三阶 · 60秒"}, {"name": "外婆菜饭", "level": 8, "tool": "煮锅", "ingredients": "胡萝卜 + 番茄 + 卷心菜 + 紫色谷物", "quality": "紫品", "power": "110", "effect": "快速翻土二阶 · 70秒", "desc": "食材配方：胡萝卜 + 番茄 + 卷心菜 + 紫色谷物｜成品品质：紫品｜恢复力气：+110｜特殊效果/获取说明：快速翻土二阶 · 70秒"}, {"name": "梦幻海胆丛林筐", "level": 8, "tool": "煮锅", "ingredients": "蔬菜 + 水果 + 土豆 + 金色海胆", "quality": "金品", "power": "150", "effect": "轻盈潜行二阶 · 40秒", "desc": "食材配方：蔬菜 + 水果 + 土豆 + 金色海胆｜成品品质：金品｜恢复力气：+150｜特殊效果/获取说明：轻盈潜行二阶 · 40秒"}, {"name": "梦幻海岸虾鱼筐", "level": 8, "tool": "煮锅", "ingredients": "金色虾类 + 鱼类 + 蔬菜 + 蘑菇", "quality": "金品", "power": "170", "effect": "轻盈潜行三阶 · 60秒", "desc": "食材配方：金色虾类 + 鱼类 + 蔬菜 + 蘑菇｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：轻盈潜行三阶 · 60秒"}, {"name": "梦幻鱼鲜寿司", "level": 8, "tool": "煮锅", "ingredients": "金色鱼类 + 稻米 + 稻米 + 蔬菜", "quality": "金品", "power": "180", "effect": "钓鱼之力三阶 · 60秒", "desc": "食材配方：金色鱼类 + 稻米 + 稻米 + 蔬菜｜成品品质：金品｜恢复力气：+180｜特殊效果/获取说明：钓鱼之力三阶 · 60秒"}, {"name": "多果流彩捞饭", "level": 8, "tool": "煮锅", "ingredients": "黄色水果 + 绿色水果 + 红色水果 + 紫色谷物", "quality": "紫品", "power": "110", "effect": "赠送回力二阶", "desc": "食材配方：黄色水果 + 绿色水果 + 红色水果 + 紫色谷物｜成品品质：紫品｜恢复力气：+110｜特殊效果/获取说明：赠送回力二阶"}, {"name": "鲜风龙虾锅", "level": 8, "tool": "煮锅", "ingredients": "紫色龙虾类 + 河鱼 + 贝类 + 大蒜", "quality": "紫品", "power": "120", "effect": "钓鱼之力二阶 · 40秒", "desc": "食材配方：紫色龙虾类 + 河鱼 + 贝类 + 大蒜｜成品品质：紫品｜恢复力气：+120｜特殊效果/获取说明：钓鱼之力二阶 · 40秒"}, {"name": "时蔬烧烤派对", "level": 8, "tool": "烤箱", "ingredients": "紫色土豆 + 紫色番茄 + 紫色胡萝卜 + 紫色黄瓜", "quality": "紫品", "power": "100", "effect": "快速翻土二阶 · 70秒", "desc": "食材配方：紫色土豆 + 紫色番茄 + 紫色胡萝卜 + 紫色黄瓜｜成品品质：紫品｜恢复力气：+100｜特殊效果/获取说明：快速翻土二阶 · 70秒"}, {"name": "梦幻水果烤虾拼盘", "level": 8, "tool": "烤箱", "ingredients": "金色水果 + 虾类 + 虾类", "quality": "金品", "power": "140", "effect": "轻盈潜行二阶 · 40秒", "desc": "食材配方：金色水果 + 虾类 + 虾类｜成品品质：金品｜恢复力气：+140｜特殊效果/获取说明：轻盈潜行二阶 · 40秒"}, {"name": "三色果米糕", "level": 8, "tool": "烤箱", "ingredients": "紫色稻米 + 绿色水果 + 红色水果 + 黄色水果", "quality": "紫品", "power": "100", "effect": "大力播洒二阶 · 8次", "desc": "食材配方：紫色稻米 + 绿色水果 + 红色水果 + 黄色水果｜成品品质：紫品｜恢复力气：+100｜特殊效果/获取说明：大力播洒二阶 · 8次"}, {"name": "三色蔬焗饭", "level": 8, "tool": "烤箱", "ingredients": "紫色谷物 + 绿色蔬菜 + 红色蔬菜 + 黄色蔬菜", "quality": "紫品", "power": "110", "effect": "大力播洒二阶 · 8次", "desc": "食材配方：紫色谷物 + 绿色蔬菜 + 红色蔬菜 + 黄色蔬菜｜成品品质：紫品｜恢复力气：+110｜特殊效果/获取说明：大力播洒二阶 · 8次"}, {"name": "梦幻海贝海鲜烩", "level": 8, "tool": "烤箱", "ingredients": "龙虾类 + 蘑菇 + 蟹类 + 金色贝类", "quality": "金品", "power": "170", "effect": "轻盈潜行三阶 · 60秒", "desc": "食材配方：龙虾类 + 蘑菇 + 蟹类 + 金色贝类｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：轻盈潜行三阶 · 60秒"}, {"name": "树果一号派对", "level": 8, "tool": "榨汁机", "ingredients": "芒果 + 李子 + 牛油果 + 苹果", "quality": "蓝品", "power": "60", "effect": "", "desc": "食材配方：芒果 + 李子 + 牛油果 + 苹果｜成品品质：蓝品｜恢复力气：+60"}, {"name": "梦幻胡萝卜浓汤", "level": 9, "tool": "煮锅", "ingredients": "土豆 + 番茄 + 肉 + 金色胡萝卜", "quality": "金品", "power": "170", "effect": "快速翻土三阶 · 100秒", "desc": "食材配方：土豆 + 番茄 + 肉 + 金色胡萝卜｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：快速翻土三阶 · 100秒"}, {"name": "梦幻番茄汤汁面", "level": 9, "tool": "煮锅", "ingredients": "大蒜 + 小麦 + 奶 + 金色番茄", "quality": "金品", "power": "190", "effect": "快速翻土三阶 · 100秒", "desc": "食材配方：大蒜 + 小麦 + 奶 + 金色番茄｜成品品质：金品｜恢复力气：+190｜特殊效果/获取说明：快速翻土三阶 · 100秒"}, {"name": "梦幻炽爆辣鲜饭", "level": 9, "tool": "煮锅", "ingredients": "海鲜 + 蔬菜 + 稻米 + 金色辣椒", "quality": "金品", "power": "190", "effect": "大力播洒三阶 · 10次", "desc": "食材配方：海鲜 + 蔬菜 + 稻米 + 金色辣椒｜成品品质：金品｜恢复力气：+190｜特殊效果/获取说明：大力播洒三阶 · 10次"}, {"name": "梦幻茄蓉丸子宴", "level": 9, "tool": "煮锅", "ingredients": "肉 + 蘑菇 + 竹笋 + 金色茄子", "quality": "金品", "power": "170", "effect": "大力敲伐三阶 · 15次", "desc": "食材配方：肉 + 蘑菇 + 竹笋 + 金色茄子｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：大力敲伐三阶 · 15次"}, {"name": "梦幻金玉满堂饭", "level": 9, "tool": "煮锅", "ingredients": "肉 + 蛋 + 蔬菜 + 金色稻米", "quality": "金品", "power": "170", "effect": "快速翻土三阶 · 100秒", "desc": "食材配方：肉 + 蛋 + 蔬菜 + 金色稻米｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：快速翻土三阶 · 100秒"}, {"name": "梦幻卷心仙春卷", "level": 9, "tool": "煮锅", "ingredients": "肉 + 肉 + 蔬菜 + 金色卷心菜", "quality": "金品", "power": "160", "effect": "钓鱼之力三阶 · 60秒", "desc": "食材配方：肉 + 肉 + 蔬菜 + 金色卷心菜｜成品品质：金品｜恢复力气：+160｜特殊效果/获取说明：钓鱼之力三阶 · 60秒"}, {"name": "梦幻全家福塔可", "level": 9, "tool": "煮锅", "ingredients": "虾类 + 肉 + 蔬菜 + 金色玉米", "quality": "金品", "power": "180", "effect": "轻盈潜行三阶 · 60秒", "desc": "食材配方：虾类 + 肉 + 蔬菜 + 金色玉米｜成品品质：金品｜恢复力气：+180｜特殊效果/获取说明：轻盈潜行三阶 · 60秒"}, {"name": "梦幻舒身沙拉", "level": 9, "tool": "煮锅", "ingredients": "辣椒 + 虾类 + 蛋 + 金色黄瓜", "quality": "金品", "power": "180", "effect": "大力播洒三阶 · 10次", "desc": "食材配方：辣椒 + 虾类 + 蛋 + 金色黄瓜｜成品品质：金品｜恢复力气：+180｜特殊效果/获取说明：大力播洒三阶 · 10次"}, {"name": "梦幻麦干层汉堡", "level": 9, "tool": "烤箱", "ingredients": "卷心菜 + 蛋 + 肉 + 金色小麦", "quality": "金品", "power": "170", "effect": "大力播洒三阶 · 10次", "desc": "食材配方：卷心菜 + 蛋 + 肉 + 金色小麦｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：大力播洒三阶 · 10次"}, {"name": "梦幻冲击土豆派", "level": 9, "tool": "烤箱", "ingredients": "奶 + 谷物 + 肉 + 金色土豆", "quality": "金品", "power": "180", "effect": "大力播洒三阶 · 10次", "desc": "食材配方：奶 + 谷物 + 肉 + 金色土豆｜成品品质：金品｜恢复力气：+180｜特殊效果/获取说明：大力播洒三阶 · 10次"}, {"name": "梦幻流心火蛋糕", "level": 9, "tool": "烤箱", "ingredients": "小麦 + 奶 + 蛋 + 金色火龙果", "quality": "金品", "power": "180", "effect": "大力播洒三阶 · 10次", "desc": "食材配方：小麦 + 奶 + 蛋 + 金色火龙果｜成品品质：金品｜恢复力气：+180｜特殊效果/获取说明：大力播洒三阶 · 10次"}, {"name": "梦幻草莓奶蛋糕", "level": 9, "tool": "烤箱", "ingredients": "蛋 + 奶 + 小麦 + 金色草莓", "quality": "金品", "power": "170", "effect": "大力敲伐三阶 · 15次", "desc": "食材配方：蛋 + 奶 + 小麦 + 金色草莓｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：大力敲伐三阶 · 15次"}, {"name": "梦幻流心菠萝挞", "level": 9, "tool": "烤箱", "ingredients": "蛋 + 小麦 + 奶 + 金色菠萝", "quality": "金品", "power": "180", "effect": "大力播洒三阶 · 10次", "desc": "食材配方：蛋 + 小麦 + 奶 + 金色菠萝｜成品品质：金品｜恢复力气：+180｜特殊效果/获取说明：大力播洒三阶 · 10次"}, {"name": "梦幻星莓漫游派", "level": 9, "tool": "烤箱", "ingredients": "鱼类 + 小麦 + 贝类 + 金色蓝莓", "quality": "金品", "power": "170", "effect": "大力敲伐三阶 · 15次", "desc": "食材配方：鱼类 + 小麦 + 贝类 + 金色蓝莓｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：大力敲伐三阶 · 15次"}, {"name": "梦幻蒜蓉海鲜咖喱", "level": 9, "tool": "烤箱", "ingredients": "龙虾类 + 海鲜 + 蟹类 + 金色大蒜", "quality": "金品", "power": "170", "effect": "轻盈潜行三阶 · 60秒", "desc": "食材配方：龙虾类 + 海鲜 + 蟹类 + 金色大蒜｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：轻盈潜行三阶 · 60秒"}, {"name": "梦幻甜瓜莓梦汁", "level": 9, "tool": "榨汁机", "ingredients": "草莓 + 蓝莓 + 苹果 + 金色甜瓜", "quality": "金品", "power": "170", "effect": "快速翻土二阶 · 70秒", "desc": "食材配方：草莓 + 蓝莓 + 苹果 + 金色甜瓜｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：快速翻土二阶 · 70秒"}, {"name": "梦幻百香溢满杯", "level": 9, "tool": "榨汁机", "ingredients": "蓝莓 + 芒果 + 甜瓜 + 金色百香果", "quality": "金品", "power": "170", "effect": "大力播洒二阶 · 8次", "desc": "食材配方：蓝莓 + 芒果 + 甜瓜 + 金色百香果｜成品品质：金品｜恢复力气：+170｜特殊效果/获取说明：大力播洒二阶 · 8次"}, {"name": "家常什锦砂锅", "level": 3, "tool": "煮锅", "ingredients": "荤或素食材 + 荤或素食材", "quality": "蓝品", "power": "30", "effect": "自由烹饪", "desc": "食材配方：荤或素食材 + 荤或素食材｜成品品质：蓝品｜恢复力气：+30｜特殊效果/获取说明：自由烹饪"}, {"name": "珍稀什锦砂锅", "level": 3, "tool": "煮锅", "ingredients": "紫色荤或素食材 + 荤或素食材", "quality": "紫品", "power": "50", "effect": "钓鱼之力一阶 · 25秒；自由烹饪", "desc": "食材配方：紫色荤或素食材 + 荤或素食材｜成品品质：紫品｜恢复力气：+50｜特殊效果/获取说明：钓鱼之力一阶 · 25秒；自由烹饪"}, {"name": "梦幻什锦砂锅", "level": 3, "tool": "煮锅", "ingredients": "金色荤或素食材 + 荤或素食材", "quality": "金品", "power": "110", "effect": "轻盈潜行二阶 · 40秒；自由烹饪", "desc": "食材配方：金色荤或素食材 + 荤或素食材｜成品品质：金品｜恢复力气：+110｜特殊效果/获取说明：轻盈潜行二阶 · 40秒；自由烹饪"}, {"name": "家常什锦烧烤", "level": 3, "tool": "烤箱", "ingredients": "荤或素食材 + 荤或素食材", "quality": "蓝品", "power": "30", "effect": "自由烹饪", "desc": "食材配方：荤或素食材 + 荤或素食材｜成品品质：蓝品｜恢复力气：+30｜特殊效果/获取说明：自由烹饪"}, {"name": "珍稀什锦烧烤", "level": 3, "tool": "烤箱", "ingredients": "紫色荤或素食材 + 荤或素食材", "quality": "紫品", "power": "50", "effect": "钓鱼之力一阶 · 25秒；自由烹饪", "desc": "食材配方：紫色荤或素食材 + 荤或素食材｜成品品质：紫品｜恢复力气：+50｜特殊效果/获取说明：钓鱼之力一阶 · 25秒；自由烹饪"}, {"name": "梦幻什锦烧烤", "level": 3, "tool": "烤箱", "ingredients": "金色荤或素食材 + 荤或素食材", "quality": "金品", "power": "110", "effect": "快速翻土二阶 · 70秒；自由烹饪", "desc": "食材配方：金色荤或素食材 + 荤或素食材｜成品品质：金品｜恢复力气：+110｜特殊效果/获取说明：快速翻土二阶 · 70秒；自由烹饪"}, {"name": "家常什锦饮", "level": 3, "tool": "榨汁机", "ingredients": "可榨食材 + 可榨食材", "quality": "蓝品", "power": "30", "effect": "自由烹饪；榨汁机不能放鱼和海鲜", "desc": "食材配方：可榨食材 + 可榨食材｜成品品质：蓝品｜恢复力气：+30｜特殊效果/获取说明：自由烹饪；榨汁机不能放鱼和海鲜"}, {"name": "珍稀什锦饮", "level": 3, "tool": "榨汁机", "ingredients": "紫色可榨食材 + 可榨食材", "quality": "紫品", "power": "50", "effect": "大力敲伐一阶 · 6次；自由烹饪", "desc": "食材配方：紫色可榨食材 + 可榨食材｜成品品质：紫品｜恢复力气：+50｜特殊效果/获取说明：大力敲伐一阶 · 6次；自由烹饪"}, {"name": "梦幻什锦饮", "level": 3, "tool": "榨汁机", "ingredients": "金色可榨食材 + 可榨食材", "quality": "金品", "power": "110", "effect": "大力播洒二阶 · 8次；自由烹饪", "desc": "食材配方：金色可榨食材 + 可榨食材｜成品品质：金品｜恢复力气：+110｜特殊效果/获取说明：大力播洒二阶 · 8次；自由烹饪"}, {"name": "甜饼果茶", "level": 1, "tool": "煮锅", "ingredients": "小麦 + 水果", "quality": "蓝品", "power": "35", "effect": "秘制食谱｜完成格连主线剧情任务", "desc": "食材配方：小麦 + 水果｜成品品质：蓝品｜恢复力气：+35｜特殊效果/获取说明：秘制食谱｜完成格连主线剧情任务"}, {"name": "红穗绛桃包", "level": 6, "tool": "烤箱", "ingredients": "紫色小麦 + 红色水果", "quality": "紫品", "power": "80", "effect": "秘制食谱｜蜜蜜亲密度6级，咏春切磋高手难度获胜；大力播洒一阶 · 4次", "desc": "食材配方：紫色小麦 + 红色水果｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：秘制食谱｜蜜蜜亲密度6级，咏春切磋高手难度获胜；大力播洒一阶 · 4次"}, {"name": "橙香桃包", "level": 6, "tool": "煮锅", "ingredients": "紫色小麦 + 黄色水果", "quality": "紫品", "power": "80", "effect": "秘制食谱｜参加蜜蜜友邻特别活动；大力播洒一阶 · 4次", "desc": "食材配方：紫色小麦 + 黄色水果｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：秘制食谱｜参加蜜蜜友邻特别活动；大力播洒一阶 · 4次"}, {"name": "斑斓桃包", "level": 6, "tool": "煮锅", "ingredients": "紫色小麦 + 绿色水果", "quality": "紫品", "power": "80", "effect": "秘制食谱｜参加蜜蜜友邻特别活动；快速翻土一阶 · 40秒", "desc": "食材配方：紫色小麦 + 绿色水果｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：秘制食谱｜参加蜜蜜友邻特别活动；快速翻土一阶 · 40秒"}, {"name": "蓝莓桃包", "level": 6, "tool": "煮锅", "ingredients": "紫色小麦 + 蓝色水果", "quality": "紫品", "power": "80", "effect": "秘制食谱｜参加蜜蜜友邻特别活动；大力播洒一阶 · 4次", "desc": "食材配方：紫色小麦 + 蓝色水果｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：秘制食谱｜参加蜜蜜友邻特别活动；大力播洒一阶 · 4次"}, {"name": "竹香苹果冰", "level": 6, "tool": "煮锅", "ingredients": "竹笋 + 紫色水果", "quality": "紫品", "power": "60", "effect": "秘制食谱｜参加云果友邻事件；大力敲伐一阶 · 6次", "desc": "食材配方：竹笋 + 紫色水果｜成品品质：紫品｜恢复力气：+60｜特殊效果/获取说明：秘制食谱｜参加云果友邻事件；大力敲伐一阶 · 6次"}, {"name": "独角仙米面包", "level": 6, "tool": "煮锅", "ingredients": "紫色稻米 + 水果", "quality": "紫品", "power": "80", "effect": "秘制食谱｜参加伊佐奇友邻事件；大力敲伐一阶 · 6次", "desc": "食材配方：紫色稻米 + 水果｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：秘制食谱｜参加伊佐奇友邻事件；大力敲伐一阶 · 6次"}, {"name": "卡拉红汁炖肉", "level": 8, "tool": "煮锅", "ingredients": "紫色荤食材 + 谷物", "quality": "紫品", "power": "90", "effect": "友邻专属｜参加哈佩诺友邻事件；快速翻土二阶 · 70秒", "desc": "食材配方：紫色荤食材 + 谷物｜成品品质：紫品｜恢复力气：+90｜特殊效果/获取说明：友邻专属｜参加哈佩诺友邻事件；快速翻土二阶 · 70秒"}, {"name": "冬虫夏草煲", "level": 8, "tool": "煮锅", "ingredients": "蘑菇 + 竹笋 + 紫色蔬菜", "quality": "紫品", "power": "80", "effect": "友邻专属｜参加多杰朗友邻事件；大力播洒一阶 · 4次", "desc": "食材配方：蘑菇 + 竹笋 + 紫色蔬菜｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：友邻专属｜参加多杰朗友邻事件；大力播洒一阶 · 4次"}, {"name": "轰炸大菇肉", "level": 8, "tool": "煮锅", "ingredients": "蘑菇 + 紫色海鲜", "quality": "紫品", "power": "90", "effect": "友邻专属｜参加热贝尔友邻事件；大力敲伐二阶 · 9次", "desc": "食材配方：蘑菇 + 紫色海鲜｜成品品质：紫品｜恢复力气：+90｜特殊效果/获取说明：友邻专属｜参加热贝尔友邻事件；大力敲伐二阶 · 9次"}, {"name": "地三鲜", "level": 8, "tool": "煮锅", "ingredients": "土豆 + 紫色茄子 + 辣椒", "quality": "紫品", "power": "80", "effect": "友邻专属｜参加神玉友邻事件；大力播洒一阶 · 4次", "desc": "食材配方：土豆 + 紫色茄子 + 辣椒｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：友邻专属｜参加神玉友邻事件；大力播洒一阶 · 4次"}, {"name": "云朵小饼干", "level": 8, "tool": "烤箱", "ingredients": "紫色小麦 + 奶", "quality": "紫品", "power": "70", "effect": "友邻专属｜参加绵朵莉友邻事件；赠送回力二阶", "desc": "食材配方：紫色小麦 + 奶｜成品品质：紫品｜恢复力气：+70｜特殊效果/获取说明：友邻专属｜参加绵朵莉友邻事件；赠送回力二阶"}, {"name": "百果甜甜圈", "level": 8, "tool": "烤箱", "ingredients": "小麦 + 紫色水果", "quality": "紫品", "power": "80", "effect": "友邻专属｜参加缇卡友邻事件；赠送回力二阶", "desc": "食材配方：小麦 + 紫色水果｜成品品质：紫品｜恢复力气：+80｜特殊效果/获取说明：友邻专属｜参加缇卡友邻事件；赠送回力二阶"}, {"name": "露营方便烤鱼", "level": 8, "tool": "烤箱", "ingredients": "紫色鱼类 + 鱼类", "quality": "紫品", "power": "90", "effect": "友邻专属｜参加萨飞里友邻事件；钓鱼之力二阶 · 40秒", "desc": "食材配方：紫色鱼类 + 鱼类｜成品品质：紫品｜恢复力气：+90｜特殊效果/获取说明：友邻专属｜参加萨飞里友邻事件；钓鱼之力二阶 · 40秒"}, {"name": "潮汐优格", "level": 8, "tool": "榨汁机", "ingredients": "紫色水果 + 贝类", "quality": "紫品", "power": "90", "effect": "友邻专属｜友邻事件奖励（关联纳蕾娜）；快速翻土二阶 · 70秒", "desc": "食材配方：紫色水果 + 贝类｜成品品质：紫品｜恢复力气：+90｜特殊效果/获取说明：友邻专属｜友邻事件奖励（关联纳蕾娜）；快速翻土二阶 · 70秒"}];
+ const userRecipes=entries.filter(x=>x.cat==='recipe');
+ const otherEntries=entries.filter(x=>x.cat!=='recipe');
+ const existingByName=new Map(userRecipes.map(x=>[x.name,x]));
+ const exact=imported.map((r,i)=>{
+   const old=existingByName.get(r.name);
+   return {id:old?.id||('img-recipe-'+i),cat:'recipe',name:r.name,
+     desc:r.effect||'',ingredients:r.ingredients,quality:r.quality,power:r.power,effect:r.effect||'',
+     season:'',location:r.level+'级',type:r.tool,
+     icon:r.tool==='煮锅'?'🍲':(r.tool==='烤箱'?'🍞':'🥤'),
+     favorite:old?.favorite||false,created:old?.created||Date.now()-i};
+ });
+ const importedNames=new Set(imported.map(x=>x.name));
+ const custom=userRecipes.filter(x=>!importedNames.has(x.name) && !String(x.id||'').startsWith('seed-recipe-'));
+ entries=[...exact,...custom,...otherEntries];
+ localStorage.setItem(marker,'done');localStorage.setItem(key,JSON.stringify(entries));
+})();
+
+
+// Page 11: additional secret recipes. Idempotent so existing local data is preserved.
+(function addPage11Recipes(){
+ const marker='starry_public_recipe_images_page_11_v1';
+ if(localStorage.getItem(marker)==='done') return;
+ const additions=[
+  {name:'新春饺子',tool:'煮锅',ingredients:'谷物 + 鱼类',quality:'蓝品',power:'60',effect:'获取条件：可能来自新春团圆饭任务'},
+  {name:'新春汤圆',tool:'煮锅',ingredients:'稻米 + 稻米',quality:'蓝品',power:'50',effect:'获取条件：可能来自元宵祈福任务'},
+  {name:'羊羊得意糕',tool:'煮锅',ingredients:'水果 + 稻米',quality:'蓝品',power:'50',effect:'获取条件：可能来自新春第4天的开壮任务'},
+  {name:'年有余庆羹',tool:'煮锅',ingredients:'鱼类 + 稻米',quality:'蓝品',power:'60',effect:'获取条件：可能来自新春团圆饭任务'},
+  {name:'琉璃水果派',tool:'烤箱',ingredients:'小麦 + 紫色水果 + 奶',quality:'紫品',power:'80',effect:'大力播洒一阶 · 6次；获取条件：友邻事件奖励'},
+  {name:'鲜莓慕雪蛋糕',tool:'烤箱',ingredients:'草莓 + 紫色小麦 + 奶 + 水果',quality:'紫品',power:'90',effect:'获取条件：日服生日当天收友邻贺礼'},
+  {name:'阳光菠菠蛋糕',tool:'烤箱',ingredients:'菠萝 + 紫色小麦 + 奶 + 水果',quality:'紫品',power:'90',effect:'获取条件：玩家生日时，格连的贺礼可能送食谱'},
+  {name:'原香醇麦蛋糕',tool:'烤箱',ingredients:'小麦 + 紫色小麦 + 奶 + 水果',quality:'紫品',power:'90',effect:'获取条件：玩家生日时，莫白的贺礼可能送食谱'},
+  {name:'姜饼曲奇',tool:'烤箱',ingredients:'蛋 + 奶 + 小麦',quality:'蓝品',power:'50',effect:'获取条件：星礼节12月25日6点至28日6点，收礼后找莫白'},
+  {name:'庆祝时刻蛋糕',tool:'烤箱',ingredients:'水果 + 谷物',quality:'蓝品',power:'50',effect:'获取条件：友邻事件奖励'}
+ ];
+ const known=new Set(entries.filter(x=>x.cat==='recipe').map(x=>x.name));
+ additions.forEach((r,i)=>{
+  if(known.has(r.name)) return;
+  entries.push({id:'page11-recipe-'+i,cat:'recipe',name:r.name,desc:r.effect,ingredients:r.ingredients,
+   quality:r.quality,power:r.power,effect:r.effect,season:'',location:'秘制食谱',type:r.tool,
+   icon:r.tool==='煮锅'?'🍲':'🍰',favorite:false,created:Date.now()+i});
+ });
+ localStorage.setItem(marker,'done');localStorage.setItem(key,JSON.stringify(entries));
+})();
+
+
+// Flower cross-breeding chart provided by the user: 48 combinations + 3 friend-event colors with unconfirmed parents.
+(function importFlowerCrosses(){
+ const marker='starry_public_flower_cross_chart_24316_v1';
+ if(localStorage.getItem(marker)==='done') return;
+ const rows=[
+  ['月季','禾夏原生花','粉','蓝','紫霞','蓝品'],
+  ['月季','禾夏原生花','青','青','奶黄','蓝品'],
+  ['月季','禾夏原生花','紫霞','紫霞','黑绒','紫品'],
+  ['百合','禾夏原生花','白','黄','灿黄','蓝品'],
+  ['百合','禾夏原生花','青','青','紫霞','蓝品'],
+  ['百合','禾夏原生花','紫霞','紫霞','黑绒','紫品'],
+  ['雏菊','禾夏原生花','白','黄','淡粉','蓝品'],
+  ['雏菊','禾夏原生花','青','青','青夏','蓝品'],
+  ['雏菊','禾夏原生花','淡粉','青夏','堇紫','紫品'],
+  ['向日葵','塔法原生花','红','黄','炽橙','蓝品'],
+  ['向日葵','塔法原生花','绿','绿','奶黄','蓝品'],
+  ['向日葵','塔法原生花','奶黄','炽橙','淡粉','紫品'],
+  ['朱顶红','塔法原生花','白','红','奶桃','蓝品'],
+  ['朱顶红','塔法原生花','橘','橘','雀黄','蓝品'],
+  ['朱顶红','塔法原生花','雀黄','雀黄','青夏','紫品'],
+  ['帝王花','塔法原生花','白','紫','奶桃','蓝品'],
+  ['帝王花','塔法原生花','红','红','瑰茶','蓝品'],
+  ['帝王花','塔法原生花','瑰茶','瑰茶','炽霞','紫品'],
+  ['风铃草','禾夏 H83 · 灰矿屿','白','白','浅粉','蓝品'],
+  ['风铃草','禾夏 H83 · 灰矿屿','黄','青','淡蓝','蓝品'],
+  ['风铃草','禾夏 H83 · 灰矿屿','黄','浅粉','绯粉','紫品'],
+  ['风铃草','禾夏 H83 · 灰矿屿','绯粉','淡蓝','星漫','金品'],
+  ['百子莲','塔法 T31 · 港岸屿','白','紫','奶桃','蓝品'],
+  ['百子莲','塔法 T31 · 港岸屿','白','蓝','蓝白','蓝品'],
+  ['百子莲','塔法 T31 · 港岸屿','紫','奶桃','黑绒','紫品'],
+  ['百子莲','塔法 T31 · 港岸屿','白','蓝白','摇蓝','紫品'],
+  ['小丽花','禾夏 H83 · 海滨屿','黄','青','奶黄','蓝品'],
+  ['小丽花','禾夏 H83 · 海滨屿','黄','橙','淡粉','蓝品'],
+  ['小丽花','禾夏 H83 · 海滨屿','奶黄','淡粉','奶桃','紫品'],
+  ['小丽花','禾夏 H83 · 海滨屿','淡粉','淡粉','嫣紫','紫品'],
+  ['美人蕉','塔法 T31 · 高瀑屿','黄','黄','炽金','蓝品'],
+  ['美人蕉','塔法 T31 · 高瀑屿','红','橙','奶桃','蓝品'],
+  ['美人蕉','塔法 T31 · 高瀑屿','炽金','炽金','玉金','紫品'],
+  ['美人蕉','塔法 T31 · 高瀑屿','玉金','奶桃','香槟','金品'],
+  ['紫罗兰','禾夏 H83 · 小屋屿','粉','青','鹅黄','蓝品'],
+  ['紫罗兰','禾夏 H83 · 小屋屿','粉','紫','嫣红','蓝品'],
+  ['紫罗兰','禾夏 H83 · 小屋屿','紫','嫣红','嫣夜','紫品'],
+  ['紫罗兰','禾夏 H83 · 小屋屿','鹅黄','嫣夜','星什','金品'],
+  ['紫罗兰','禾夏 H83 · 小屋屿','嫣夜','嫣夜','雾绒','金品'],
+  ['大花马齿苋','塔法 T31 · 夜岸屿','黄','紫','炽橙','蓝品'],
+  ['大花马齿苋','塔法 T31 · 夜岸屿','白','紫','嫣红','蓝品'],
+  ['大花马齿苋','塔法 T31 · 夜岸屿','白','嫣红','奶桃','紫品'],
+  ['大花马齿苋','塔法 T31 · 夜岸屿','奶桃','奶桃','霞粉','金品'],
+  ['大花马齿苋','塔法 T31 · 夜岸屿','黄','奶桃','绮霞','金品'],
+  ['冰凌花','12/11起 · 禾夏雪莓屿','白','红','奶桃','蓝品'],
+  ['冰凌花','12/11起 · 禾夏雪莓屿','白','橙','奶黄','蓝品'],
+  ['冰凌花','12/11起 · 禾夏雪莓屿','白','奶黄','浅蓝','紫品'],
+  ['冰凌花','12/11起 · 禾夏雪莓屿','白','浅蓝','寒霜','金品']
+ ];
+ rows.forEach((r,i)=>{const [species,place,a,b,result,quality]=r;entries.push({id:'flower-cross-24316-'+i,cat:'flower',name:`${species}：${a} + ${b} → ${result}`,desc:`亲本：${a}${species} + ${b}${species}｜杂交结果：${result}${species}`,season:'',location:place,type:'杂交配方',icon:'🌸',quality,favorite:false,created:Date.now()+i});});
+ [['浅紫','蓝品'],['朝颜','蓝品'],['浅蓝','紫品']].forEach((r,i)=>entries.push({id:'flower-cross-pending-24316-'+i,cat:'flower',name:`矮牵牛：${r[0]}`,desc:`友邻事件花色｜${r[0]}｜以上3个花色的亲本组合待确认。`,season:'',location:'友邻事件',type:'待确认亲本',icon:'🌸',quality:r[1],favorite:false,created:Date.now()+100+i}));
+ localStorage.setItem(marker,'done');localStorage.setItem(key,JSON.stringify(entries));
+})();
+
+// Keep this personal encyclopedia focused on recipes and flower breeding only.
+entries=entries.filter(x=>x.cat==='recipe'||(x.cat==='flower'&&x.type==='杂交配方'));
+localStorage.setItem(key,JSON.stringify(entries));
+render();
+</script>
+</body></html>
