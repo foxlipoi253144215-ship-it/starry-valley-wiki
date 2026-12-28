@@ -130,8 +130,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 10px}
   <div id="homeView">
    <div class="sectionhead"><h2>料理与鲜花图鉴</h2><small>选择一个图鉴开始查询</small></div>
    <div class="grid" id="categoryGrid"></div>
-   <div class="sectionhead" style="margin-top:22px"><h2>最近添加</h2><small id="recentCount">0 条资料</small></div>
-   <div id="recentList"></div>
   </div>
   <div id="listView" hidden>
    <div class="sectionhead"><h2 id="listTitle">料理图鉴</h2><small id="resultCount">0 条结果</small></div>
@@ -155,8 +153,6 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function render(){
  $('totalCount').textContent=entries.length;
  $('categoryGrid').innerHTML=cats.map(c=>`<button class="category" data-open="${c[0]}"><span class="cat-icon">${c[1]}</span><span><strong>${c[2]}</strong><small>${entries.filter(x=>x.cat===c[0]).length} 条资料</small></span></button>`).join('');
- $('recentCount').textContent=entries.length+' 条资料';const recent=[...entries].sort((a,b)=>b.created-a.created).slice(0,4);
- $('recentList').innerHTML=recent.length?`<div class="list">${recent.map(card).join('')}</div>`:empty('📚','资料库还没有条目','百科资料正在整理中。');
  if(current!=='all'){showList()}
 }
 function empty(icon,title,desc){return `<div class="empty"><div class="big">${icon}</div><strong>${title}</strong>${desc}</div>`}
