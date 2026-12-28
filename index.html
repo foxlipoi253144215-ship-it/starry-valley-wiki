@@ -177,11 +177,11 @@ function subInfo(x){return x.cat==='recipe'?`${esc(x.location||'料理')} · ${e
 function card(x){return `<article class="entry"><div class="entry-icon">${esc(x.icon||'📘')}</div><div class="entry-main"><h3>${esc(x.name)}</h3><p>${esc(catName(x.cat))} · ${esc(x.location||'地点待补充')}</p>${itemInfo(x)}</div></article>`}
 function showList(){
  $('homeView').hidden=true;$('listView').hidden=false;
- let data=entries.filter(x=>x.cat===current);
+ let data=current==='all'?[...entries]:entries.filter(x=>x.cat===current);
  if(current==='flower')data=data.filter(x=>x.type==='杂交配方' && /亲本：/.test(x.desc||'') && /杂交结果：/.test(x.desc||''));
  const q=$('searchInput').value.trim().toLowerCase();
  data=data.filter(x=>!q||[x.name,x.desc,x.ingredients,x.quality,x.power,x.effect,x.location,x.type,x.season,catName(x.cat)].join(' ').toLowerCase().includes(q));
- $('listTitle').textContent=catName(current);$('resultCount').textContent=data.length+' 条结果';
+ $('listTitle').textContent=current==='all'?'搜索结果':catName(current);$('resultCount').textContent=data.length+' 条结果';
  const quickAll=$('quickAllLabel');if(quickAll)quickAll.textContent=current==='flower'?'全部鲜花':current==='recipe'?'全部料理':'全部资料';
  document.querySelectorAll('[data-quick]').forEach(b=>b.classList.toggle('active',b.dataset.quick===quick));
  if(current==='flower'){
